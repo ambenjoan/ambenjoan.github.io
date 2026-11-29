@@ -1,0 +1,5 @@
+# Fitxers que no s'han de publicar
+.directory
+*~
+*.swp
+__pycache__/

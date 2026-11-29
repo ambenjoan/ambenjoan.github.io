@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4t d'ESO · Amb en Joan</title>
+  <meta name="description" content="Unitats de programació i materials de Llengua Catalana i Literatura de 4t d'ESO.">
+  <meta name="theme-color" content="#070c09">
+  <link rel="icon" href="../../imatges/icona.svg" type="image/svg+xml">
+  <script src="../../js/tema.js"></script>
+  <link rel="stylesheet" href="../../estils/estil.css">
+</head>
+<!-- data-arrel: camí cap a l'arrel del web · data-curs: carpeta del curs -->
+<body data-arrel="../../" data-curs="4-eso">
+  <a class="salta" href="#contingut">Vés al contingut</a>
+  <header id="capcalera" class="capcalera"></header>
+
+  <main id="contingut" class="contenidor">
+    <div class="capcalera-pagina">
+      <nav class="molles" aria-label="Sou aquí">
+        <ol><li><a href="../../index.html">Inici</a></li><li aria-current="page">4t d'ESO</li></ol>
+      </nav>
+      <h1>4t d'ESO</h1>
+      <p>Llengua Catalana i Literatura · curs 2026-2027</p>
+    </div>
+
+    <ul class="index-up" aria-label="Apartats de la pàgina">
+      <li><a href="#titol-unitats">Unitats de programació</a></li>
+      <li><a href="#titol-lectures">Lectures</a></li>
+      <li><a href="#titol-avaluacio">Com s'avalua</a></li>
+    </ul>
+
+    <section aria-labelledby="titol-unitats">
+      <h2 id="titol-unitats">Unitats de programació</h2>
+      <p class="avis">Orientativament, es fan dues unitats de programació per trimestre, però el ritme pot variar.</p>
+      <!-- La llista es genera a partir de js/configuracio.js -->
+      <div id="llista-unitats"></div>
+
+      <details class="desplegable">
+        <summary>Taula resum de tot el curs</summary>
+        <div class="taula-contenidor">
+          <table>
+            <caption class="nomes-lector">Continguts de cada unitat de programació de 4t d'ESO</caption>
+            <thead>
+              <tr>
+                <th scope="col">UP</th>
+                <th scope="col">Comunicació</th>
+                <th scope="col">Les llengües i els seus parlants</th>
+                <th scope="col">Gramàtica</th>
+                <th scope="col">Ortografia i lèxic</th>
+                <th scope="col">Literatura</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">UP1</th><td>—</td><td>Origen i formació del català. Els neologismes i els manlleus. El multilingüisme</td><td>Els tipus de sintagma i complements</td><td>Barbarismes. La vocal neutra. La o/u àtones</td><td>La Renaixença: Verdaguer i Guimerà</td></tr>
+              <tr><th scope="row">UP2</th><td>Els documents administratius: la instància i el currículum</td><td>—</td><td>L'oració composta</td><td>Oclusives. La hac</td><td>El Modernisme: Joan Maragall, Santiago Rusiñol i Víctor Català</td></tr>
+              <tr><th scope="row">UP3</th><td>Organitzem el pensament: l'esquema i el mapa d'idees</td><td>—</td><td>Oracions juxtaposades i coordinades</td><td>Essa sorda i essa sonora. Abreviacions</td><td>El Noucentisme i l'Escola Mallorquina: Joan Alcover, Josep Carner i Miquel Costa i Llobera</td></tr>
+              <tr><th scope="row">UP4</th><td>L'argumentació</td><td>—</td><td>Les oracions subordinades de relatiu</td><td>La puntuació. Locucions i frases fetes</td><td>Les avantguardes: Joan Salvat-Papasseit i J. V. Foix</td></tr>
+              <tr><th scope="row">UP5</th><td>L'argumentació (II)</td><td>—</td><td>La subordinada substantiva</td><td>L'apòstrof, la contracció i el guionet. Sinònims i antònims</td><td>La literatura de postguerra: Mercè Rodoreda i Llorenç Villalonga</td></tr>
+              <tr><th scope="row">UP6</th><td>La carta formal</td><td>—</td><td>L'oració subordinada adverbial</td><td>Continguts generals d'ortografia</td><td>La literatura contemporània: Quim Monzó i Maria Mercè Marçal</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section aria-labelledby="titol-lectures">
+      <h2 id="titol-lectures">Lectures</h2>
+      <div class="taula-contenidor">
+        <table>
+          <caption class="nomes-lector">Lectures obligatòries per trimestre</caption>
+          <thead><tr><th scope="col">Trimestre</th><th scope="col">Obra</th><th scope="col">Autoria</th></tr></thead>
+          <tbody>
+            <tr><td>1r</td><td><cite>Aloma</cite></td><td>Mercè Rodoreda</td></tr>
+            <tr><td>2n</td><td><cite>Ara que estem junts</cite></td><td>Roc Casagran</td></tr>
+            <tr><td>3r</td><td><cite>Dones</cite></td><td>Isabel-Clara Simó</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="titol-avaluacio">
+      <h2 id="titol-avaluacio">Com s'avalua</h2>
+      <p>Cada unitat de programació es valora així:</p>
+      <div class="taula-contenidor">
+        <table>
+          <caption class="nomes-lector">Instruments d'avaluació i percentatges</caption>
+          <thead><tr><th scope="col">Instrument</th><th scope="col">Què és</th><th scope="col">Pes</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Proves competencials</th><td>Proves diverses amb exercicis de comprensió oral i escrita, de domini pràctic de la llengua i de coneixements literaris. No són exàmens memorístics ni repetitius.</td><td>60&nbsp;%</td></tr>
+            <tr><th scope="row">Projectes i lectures</th><td>Treballs individuals i cooperatius d'expressió escrita i oral i de recerca a la xarxa: exposicions orals, edició de vídeo, treballs i proves de lectura…</td><td>30&nbsp;%</td></tr>
+            <tr><th scope="row">Tasques a l'aula</th><td>Activitats diàries fetes a classe.</td><td>5&nbsp;%</td></tr>
+            <tr><th scope="row">Ús de la llengua oral</th><td>Adreçar-se sempre en català al professor i als companys.</td><td>5&nbsp;%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer id="peu" class="peu"></footer>
+
+  <script src="../../js/configuracio.js"></script>
+  <script src="../../js/web.js"></script>
+</body>
+</html>

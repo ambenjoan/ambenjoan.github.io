@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!-- =====================================================================
+     PLANTILLA D'UNITAT DE PROGRAMACIÓ (UP)
+     1. Copia aquest fitxer dins la carpeta del curs (p. ex. cursos/1-eso/)
+     2. Canvia-li el nom: up3.html, up4.html...
+     3. Canvia data-curs i data-unitat a l'etiqueta <body>
+     4. Omple els apartats. Esborra els blocs d'exemple que no facis servir.
+     5. A js/configuracio.js, posa publicada: true a la unitat
+     (Si l'obres des de la carpeta «plantilles» es veurà sense estils:
+      és normal, perquè els camins són els d'una carpeta de curs.)
+     ===================================================================== -->
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UPX. Títol de la unitat · 1r d'ESO · Amb en Joan</title>
+  <meta name="description" content="UPX de 1r d'ESO: continguts principals de la unitat.">
+  <meta name="theme-color" content="#070c09">
+  <link rel="icon" href="../../imatges/icona.svg" type="image/svg+xml">
+  <script src="../../js/tema.js"></script>
+  <link rel="stylesheet" href="../../estils/estil.css">
+</head>
+<!-- data-unitat ha de coincidir EXACTAMENT amb el nom d'aquest fitxer i amb js/configuracio.js -->
+<body data-arrel="../../" data-curs="1-eso" data-unitat="upX.html">
+  <a class="salta" href="#contingut">Vés al contingut</a>
+  <header id="capcalera" class="capcalera"></header>
+
+  <main id="contingut" class="contenidor">
+    <div class="capcalera-pagina">
+      <nav id="molles" class="molles" aria-label="Sou aquí"></nav>
+      <ul class="dades-up">
+        <li><strong>UPX</strong></li>
+        <li>Primera avaluació</li>
+        <!-- Opcional: quan tenguis les dates, afegeix-les aquí i a js/configuracio.js (camp prova) -->
+        <!-- <li>Prova: <strong>dates</strong></li> -->
+      </ul>
+      <h1>Títol de la unitat</h1>
+      <p>Una o dues frases que presentin la unitat.</p>
+    </div>
+
+        <ul class="index-up" aria-label="Apartats de la unitat">
+      <li><a href="#tipus-de-text">Tipus de text</a></li>
+      <li><a href="#gramatica">Gramàtica</a></li>
+      <li><a href="#llengues">Les llengües i els seus parlants</a></li>
+      <li><a href="#ortografia">Ortografia</a></li>
+      <li><a href="#lexic">Lèxic</a></li>
+      <li><a href="#projecte">Projecte final</a></li>
+    </ul>
+
+    <!-- ============================================================ TIPUS DE TEXT
+         Aquest apartat mostra TOTS els tipus de bloc que pots fer servir.
+         Copia els que necessitis als altres apartats. -->
+    <section class="bloc" aria-labelledby="tipus-de-text">
+      <h2 id="tipus-de-text">Tipus de text</h2>
+      <div class="bloc__tema">
+        <h3>Nom del tema</h3>
+        <span class="llibre">Llibre, pàg. 00</span>
+      </div>
+
+      <!-- Text: cada paràgraf entre <p> i </p>. <strong> = negreta, <em> = cursiva -->
+      <h4>Subapartat</h4>
+      <p>Text de teoria. Una paraula <strong>important</strong> i un <em>exemple</em>.</p>
+      <ul>
+        <li>Element d'una llista</li>
+        <li>Un altre element</li>
+      </ul>
+
+      <!-- Caixa destacada. Per a un avís groc: class="caixa caixa--atencio" -->
+      <div class="caixa">
+        <p class="caixa__titol">Recorda</p>
+        <p>Idea clau.</p>
+      </div>
+
+      <!-- Dues caixes una al costat de l'altra (al mòbil, una davall l'altra) -->
+      <div class="columnes">
+        <div class="caixa"><p class="caixa__titol">Columna 1</p><p>Text.</p></div>
+        <div class="caixa"><p class="caixa__titol">Columna 2</p><p>Text.</p></div>
+      </div>
+
+      <!-- Taula -->
+      <div class="taula-contenidor">
+        <table>
+          <thead><tr><th scope="col">Columna A</th><th scope="col">Columna B</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fila 1</th><td>Dada</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Imatge (alt és obligatori: descriu què s'hi veu) -->
+      <figure class="figura">
+        <img src="materials/nom-imatge.jpg" alt="Descripció breu de la imatge." loading="lazy">
+        <figcaption>Peu de la imatge.</figcaption>
+      </figure>
+
+      <!-- Vídeo de YouTube (codi després de v=) o de Vimeo (data-vimeo="número") -->
+      <div class="video" data-youtube="ID_DEL_VIDEO" data-titol="Títol del vídeo"></div>
+
+      <!-- Materials: PDF, presentació de Canva, enllaç -->
+      <h4>Materials</h4>
+      <ul class="recursos">
+        <li>
+          <a class="recurs" href="materials/upX-nom-del-fitxer.pdf">
+            <span class="recurs__tipus">PDF</span>
+            <span class="recurs__nom">Nom del material
+              <span class="recurs__detall">Descripció breu · nombre de pàgines</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="recurs" href="https://www.canva.com/design/.../view">
+            <span class="recurs__tipus">CANVA</span>
+            <span class="recurs__nom">Presentació
+              <span class="recurs__detall">Descripció breu</span></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============================================================ GRAMÀTICA -->
+    <section class="bloc" aria-labelledby="gramatica">
+      <h2 id="gramatica">Gramàtica</h2>
+      <div class="bloc__tema">
+        <h3>Nom del tema</h3>
+        <span class="llibre">Llibre, pàg. 00</span>
+      </div>
+      <!-- Mentre no hi hagi materials, deixa aquesta línia: -->
+      <p class="pendent">Encara no hi ha materials penjats. Treballa-ho amb el llibre.</p>
+    </section>
+
+    <!-- ============================================================ LES LLENGÜES I ELS SEUS PARLANTS -->
+    <section class="bloc" aria-labelledby="llengues">
+      <h2 id="llengues">Les llengües i els seus parlants</h2>
+      <div class="bloc__tema">
+        <h3>Nom del tema</h3>
+        <span class="llibre">Llibre, pàg. 00</span>
+      </div>
+      <!-- Mentre no hi hagi materials, deixa aquesta línia: -->
+      <p class="pendent">Encara no hi ha materials penjats. Treballa-ho amb el llibre.</p>
+    </section>
+
+    <!-- ============================================================ ORTOGRAFIA -->
+    <section class="bloc" aria-labelledby="ortografia">
+      <h2 id="ortografia">Ortografia</h2>
+      <div class="bloc__tema">
+        <h3>Nom del tema</h3>
+        <span class="llibre">Llibre, pàg. 00</span>
+      </div>
+      <!-- Mentre no hi hagi materials, deixa aquesta línia: -->
+      <p class="pendent">Encara no hi ha materials penjats. Treballa-ho amb el llibre.</p>
+    </section>
+
+    <!-- ============================================================ LÈXIC -->
+    <section class="bloc" aria-labelledby="lexic">
+      <h2 id="lexic">Lèxic</h2>
+      <div class="bloc__tema">
+        <h3>Nom del tema</h3>
+        <span class="llibre">Llibre, pàg. 00</span>
+      </div>
+      <!-- Mentre no hi hagi materials, deixa aquesta línia: -->
+      <p class="pendent">Encara no hi ha materials penjats. Treballa-ho amb el llibre.</p>
+    </section>
+
+    <!-- ============================================================ PROJECTE FINAL -->
+    <section class="bloc" aria-labelledby="projecte">
+      <h2 id="projecte">Projecte final</h2>
+      <div class="bloc__tema">
+        <h3>Nom del tema</h3>
+        <span class="llibre">Llibre, pàg. 00</span>
+      </div>
+      <!-- Mentre no hi hagi materials, deixa aquesta línia: -->
+      <p class="pendent">Encara no hi ha materials penjats. Treballa-ho amb el llibre.</p>
+    </section>
+
+    <!-- Botons «anterior / següent»: es generen sols -->
+    <nav id="navegacio-unitat" class="navegacio-unitat" aria-label="Navegació entre unitats"></nav>
+  </main>
+
+  <footer id="peu" class="peu"></footer>
+
+  <script src="../../js/configuracio.js"></script>
+  <script src="../../js/web.js"></script>
+</body>
+</html>

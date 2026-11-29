@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jocs · Amb en Joan</title>
+  <meta name="description" content="Jocs per practicar la llengua catalana: aventura gràfica i altres activitats lúdiques.">
+  <meta name="theme-color" content="#070c09">
+  <link rel="icon" href="../imatges/icona.svg" type="image/svg+xml">
+  <script src="../js/tema.js"></script>
+  <link rel="stylesheet" href="../estils/estil.css">
+</head>
+<body data-arrel="../" data-seccio="jocs">
+  <a class="salta" href="#contingut">Vés al contingut</a>
+  <header id="capcalera" class="capcalera"></header>
+
+  <main id="contingut" class="contenidor">
+    <div class="capcalera-pagina">
+      <nav class="molles" aria-label="Sou aquí">
+        <ol><li><a href="../index.html">Inici</a></li><li aria-current="page">Jocs</li></ol>
+      </nav>
+      <h1>Jocs</h1>
+      <p>Aprendre jugant: resol enigmes i practica la llengua.</p>
+    </div>
+
+    <section aria-labelledby="titol-aventura">
+      <h2 id="titol-aventura">Aventura gràfica</h2>
+      <p>[Escriu aquí una descripció breu del joc: de què va, a quin curs va adreçat i què s'hi practica.]</p>
+      <p><a class="boto" href="aventura/index.html">Juga a pantalla completa</a></p>
+      <!-- El joc es desa a la carpeta jocs/aventura. El fitxer principal s'ha de dir index.html -->
+      <iframe class="joc" src="aventura/index.html" title="Aventura gràfica" loading="lazy"></iframe>
+    </section>
+  </main>
+
+  <footer id="peu" class="peu"></footer>
+
+  <script src="../js/configuracio.js"></script>
+  <script src="../js/web.js"></script>
+</body>
+</html>

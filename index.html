@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amb en Joan - Llengua Catalana i Literatura</title>
+  <meta name="description" content="Amb en Joan: materials i recursos de Llengua Catalana i Literatura per a l'alumnat d'ESO i Batxillerat.">
+  <meta name="theme-color" content="#070c09">
+  <link rel="icon" href="imatges/icona.svg" type="image/svg+xml">
+  <script src="js/tema.js"></script>
+  <link rel="stylesheet" href="estils/estil.css">
+</head>
+<body data-arrel="" data-seccio="inici">
+  <a class="salta" href="#contingut">Vés al contingut</a>
+  <header id="capcalera" class="capcalera"></header>
+
+  <main id="contingut">
+    <section class="portada" aria-labelledby="titol-portada">
+      <canvas id="pluja" aria-hidden="true"></canvas>
+      <div class="contenidor portada__contingut">
+        <p class="portada__prompt">$ benvinguts --curs 2026-2027</p>
+        <h1 id="titol-portada">Amb en Joan</h1>
+        <p class="portada__assignatura">Llengua Catalana i Literatura</p>
+        <p class="portada__text">Apunts, esquemes, fitxes i recursos de l'assignatura, ordenats per cursos i unitats de programació.</p>
+      </div>
+      <button id="pluja-boto" class="pluja-boto" type="button" hidden>❚❚ Atura l'animació</button>
+    </section>
+
+    <div class="contenidor">
+      <section class="seccio" aria-labelledby="titol-cursos">
+        <h2 id="titol-cursos">Cursos</h2>
+        <p>Tria el teu curs per veure'n les unitats i els materials.</p>
+        <!-- Les fitxes de cursos es generen automàticament a partir de js/configuracio.js -->
+        <div id="llista-cursos"></div>
+        <noscript><p class="avis">Per veure el menú i la llista de cursos, cal tenir activat JavaScript.</p></noscript>
+      </section>
+
+      <section class="seccio" aria-labelledby="titol-mes">
+        <h2 id="titol-mes">També hi trobaràs</h2>
+        <ul class="graella">
+          <li class="fitxa">
+            <a class="fitxa__enllac" href="jocs/index.html">
+              <span class="fitxa__etiqueta">aprendre jugant</span>
+              <span class="fitxa__titol">Jocs</span>
+              <span class="fitxa__text">Aventura gràfica i altres jocs per practicar la llengua.</span>
+            </a>
+          </li>
+          <li class="fitxa">
+            <a class="fitxa__enllac" href="recursos.html">
+              <span class="fitxa__etiqueta">eines</span>
+              <span class="fitxa__titol">Recursos</span>
+              <span class="fitxa__text">Diccionaris, correctors i gramàtiques de consulta.</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer id="peu" class="peu"></footer>
+
+  <script src="js/configuracio.js"></script>
+  <script src="js/web.js"></script>
+</body>
+</html>

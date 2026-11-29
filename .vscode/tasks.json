@@ -1,0 +1,39 @@
+{
+  // Tasques de l'editor. Obre-les amb Ctrl+Maj+P → «Tasks: Run Task»
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Publica el web",
+      "type": "shell",
+      "command": "bash ./publica.sh",
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Publica el web amb un missatge",
+      "type": "shell",
+      "command": "bash ./publica.sh \"${input:missatge}\"",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Comprova errors",
+      "type": "shell",
+      "command": "python3 eines/comprova.py",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Previsualitza el web",
+      "type": "shell",
+      "command": "(sleep 1 && xdg-open http://localhost:8000) & python3 -m http.server 8000",
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    { "id": "missatge", "type": "promptString", "description": "Què has canviat? (p. ex. «UP3 de 1r d'ESO»)" }
+  ]
+}
