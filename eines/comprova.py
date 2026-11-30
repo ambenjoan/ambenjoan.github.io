@@ -58,6 +58,22 @@ for bloc in re.finditer(r'id:\s*"([^"]+)"[^\[]*?actiu:\s*true,\s*unitats:\s*\[(.
         if re.search(r'publicada:\s*true', u.group(0)) and not (ARREL / "cursos" / curs / u.group(1)).exists():
             errors.append(f"configuracio.js: la unitat «{u.group(1)}» de {curs} està publicada però el fitxer no existeix")
 
+# Jocs de js/jocs.js: cada carpeta ha de tenir index.html i portada.jpg
+import json
+fj = ARREL / "js" / "jocs.js"
+if fj.exists():
+    t = fj.read_text(encoding="utf-8")
+    try:
+        for j in json.loads(t[t.index("= [") + 2:t.rindex(";")]):
+            for f in ("index.html", "portada.jpg"):
+                if not (ARREL / "jocs" / j["carpeta"] / f).exists():
+                    errors.append(f"js/jocs.js: falta jocs/{j['carpeta']}/{f}")
+            curs = j.get("curs", "")
+            if not (ARREL / "cursos" / curs).exists():
+                avisos.append(f"js/jocs.js: el joc «{j['titol']}» diu que és del curs «{curs}», que no té carpeta")
+    except (ValueError, KeyError) as e:
+        errors.append(f"js/jocs.js no és JSON vàlid o li falta un camp: {e}")
+
 for a in avisos: print("⚠", a)
 for e in errors: print("✗", e)
 if errors:

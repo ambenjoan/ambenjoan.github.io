@@ -38,15 +38,6 @@
       <p>Una o dues frases que presentin la unitat.</p>
     </div>
 
-        <ul class="index-up" aria-label="Apartats de la unitat">
-      <li><a href="#tipus-de-text">Tipus de text</a></li>
-      <li><a href="#gramatica">Gramàtica</a></li>
-      <li><a href="#llengues">Les llengües i els seus parlants</a></li>
-      <li><a href="#ortografia">Ortografia</a></li>
-      <li><a href="#lexic">Lèxic</a></li>
-      <li><a href="#projecte">Projecte final</a></li>
-    </ul>
-
     <!-- ============================================================ TIPUS DE TEXT
          Aquest apartat mostra TOTS els tipus de bloc que pots fer servir.
          Copia els que necessitis als altres apartats. -->
@@ -95,6 +86,28 @@
 
       <!-- Vídeo de YouTube (codi després de v=) o de Vimeo (data-vimeo="número") -->
       <div class="video" data-youtube="ID_DEL_VIDEO" data-titol="Títol del vídeo"></div>
+
+      <!-- Oració analitzada: cada tros amb la seva etiqueta a sota.
+           Afegeix seg--neutre a un tros perquè surti en gris. -->
+      <p class="analisi">
+        <span class="seg"><span>L'Anna</span><small>SN / Subjecte</small></span>
+        <span class="seg"><span>estudia grec.</span><small>SV / Predicat verbal</small></span>
+      </p>
+
+      <!-- Exercicis per fer al quadern -->
+      <div class="practica">
+        <div class="practica__cap"><p class="practica__titol">✎ Practicam</p><p class="practica__etiqueta">Fes-ho al quadern</p></div>
+        <div class="practica__cos">
+          <p class="enunciat"><span class="enunciat__num">1.</span>Enunciat de l'exercici.</p>
+          <!-- llista-lletres = a), b), c)… · treu-ho per numerar 1, 2, 3… -->
+          <ol class="llista-oracions llista-lletres">
+            <li>Primera oració.</li>
+            <li>Segona oració.</li>
+          </ol>
+          <!-- Text amb buits: cada buit és <span class="buit">__</span> -->
+          <div class="text-exercici"><p>Un text amb un buit: cas<span class="buit">__</span>.</p></div>
+        </div>
+      </div>
 
       <!-- Materials: PDF, presentació de Canva, enllaç -->
       <h4>Materials</h4>

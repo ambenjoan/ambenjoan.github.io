@@ -15,6 +15,8 @@ web/
 ├── js/
 │   ├── configuracio.js     ← ★ EL FITXER QUE MÉS TOCARÀS
 │   ├── tema.js             ← llista de temes de colors
+│   ├── jocs.js             ← llista de jocs
+│   ├── cerca-index.js      ← contingut del cercador (generat automàticament)
 │   └── web.js              ← funcionament (no cal tocar-lo)
 ├── estils/
 │   └── estil.css           ← colors i aspecte
@@ -26,12 +28,14 @@ web/
 │   │   └── materials/      ← PDF i imatges d'aquest curs
 │   └── 4-eso/ (igual)
 ├── jocs/
-│   ├── index.html
-│   └── aventura/index.html ← aquí hi va el teu joc
+│   ├── index.html          ← pàgina de jocs (es genera amb js/jocs.js)
+│   ├── el-cau-ferrat-perdut/  ← Part I (Modernisme)
+│   └── el-glosari-perdut/     ← Part II (Noucentisme)
 ├── plantilles/
 │   └── up.html             ← plantilla per a UP noves (amb exemples de tot)
 ├── eines/
 │   ├── comprova.py         ← detecta enllaços trencats i errors abans de publicar
+│   ├── indexa.py           ← actualitza el cercador (s'executa sol en publicar)
 │   └── primera-publicacio.sh ← crea el repositori a GitHub (només un cop)
 ├── publica.sh              ← publica els canvis (Ctrl+Maj+B a l'editor)
 └── .vscode/tasks.json      ← tasques de l'editor (publicar, previsualitzar…)
@@ -73,6 +77,12 @@ El menú, la llista d'unitats i els botons «anterior / següent» s'actualitzen
 
 Per a una presentació de Canva o un enllaç, és el mateix bloc canviant `PDF` per `CANVA` o `ENLLAÇ` i posant-hi l'adreça completa (`https://…`). Els enllaços externs s'obren sols en una pestanya nova.
 
+### Exercicis, anàlisi d'oracions i taules
+A `plantilles/up.html` hi ha un exemple de cada bloc per copiar:
+- **Practicam** (`<div class="practica">`): exercicis per fer al quadern, amb enunciats numerats, llistes d'oracions i textos amb buits (`<span class="buit">__</span>`).
+- **Oració analitzada** (`<p class="analisi">`): cada tros de l'oració amb la seva etiqueta (SN / Subjecte, CD…) a sota.
+- **Taules**: les de tres columnes o més es transformen soles en fitxes quan es miren al mòbil.
+
 ### Afegir un vídeo
 ```html
 <div class="video" data-youtube="aBcD1234xyz" data-titol="Títol del vídeo"></div>
@@ -98,6 +108,12 @@ El vídeo no es carrega fins que l'alumne hi fa clic. Així el web és més ràp
 3. A `cursos/2-eso/index.html`, canvia `1r d'ESO` per `2n d'ESO` i `data-curs="1-eso"` per `data-curs="2-eso"`.
 4. A `js/configuracio.js`, posa `actiu: true` a 2n d'ESO i afegeix-hi les unitats.
 
+### El cercador i l'índex de cada pàgina (automàtics)
+- **Cercador** (lupa de la capçalera, o tecles `/` o `Ctrl+K`): busca a totes les pàgines de cursos, unitats, jocs i recursos. No distingeix accents ni majúscules, i també troba «pellicula» si algú escriu sense punt volat.
+- L'índex del cercador (`js/cerca-index.js`) **es genera sol** cada vegada que publiques amb Ctrl+Maj+B. No l'has d'editar mai a mà. Si vols veure'l actualitzat abans de publicar, usa la tasca «Previsualitza el web» o «Comprova errors».
+- **Índex de la pàgina**: a les pàgines de curs i d'UP surt sol a partir dels títols `<h2>` (apartats) i `<h3>` (temes). A l'ordinador és una columna a la dreta que ressalta l'apartat que s'està llegint; al mòbil és un botó flotant «Índex» i una fletxa per tornar a dalt.
+- Perquè funcionin, cada títol necessita un identificador (`id="..."`). **No cal que el posis tu**: en publicar, l'eina l'afegeix sola als títols nous.
+
 ### Canviar els colors i els temes
 El web té tres temes que l'alumnat pot triar amb els botons rodons de la capçalera: **verd** (per defecte), **vermell fosc** i **crema**. El navegador recorda el tema triat.
 
@@ -106,8 +122,16 @@ El web té tres temes que l'alumnat pot triar amb els botons rodons de la capça
 - **Per canviar el tema per defecte:** posa'l el primer de la llista `TEMES` de `js/tema.js`.
 - Si canvies `--text` o `--accent`, comprova el contrast a <https://webaim.org/resources/contrastchecker/> (com a mínim 4,5:1 amb el fons).
 
-### Posar el joc d'aventura gràfica
-Substitueix `jocs/aventura/index.html` pel fitxer del teu joc (s'ha de dir `index.html`). Si el joc té més fitxers (imatges, sons), posa'ls tots dins de `jocs/aventura/`.
+### Afegir un joc
+Els jocs són a la carpeta `jocs/`, cadascun a la seva carpeta (`jocs/el-cau-ferrat-perdut/`, `jocs/el-glosari-perdut/`…). La pàgina «Jocs» i l'avís «Joc d'aquesta unitat» de cada UP es generen sols a partir de `js/jocs.js`.
+
+1. Copia **només la carpeta `joc/`** del paquet dins `jocs/` i canvia-li el nom (sense espais ni accents): `jocs/la-tercera-part/`.
+2. Posa-hi una imatge de portada amb el nom `portada.jpg` (una captura de l'escena inicial, unes 960 × 540 px).
+3. A `js/jocs.js`, copia un bloc `{ … }` i canvia'n les dades. El camp `unitat` indica a quina UP surt l'avís del joc. Atenció: és JSON, així que tots els textos van entre cometes dobles i no hi pot haver cap coma després de l'últim bloc.
+4. Al fitxer `index.html` del joc, treu la línia de Google Fonts (`fonts.googleapis.com`) i afegeix l'enllaç de tornada, igual que als dos jocs que ja hi ha. Si no ho fas, el joc també funciona, però carregarà lletres de Google.
+5. **No pugis mai** la carpeta `documentacio/`: hi ha el solucionari del professorat.
+
+L'eina de comprovació (Ctrl+Maj+B) avisa si a `js/jocs.js` hi ha un error o si falta l'`index.html` o la `portada.jpg` d'algun joc.
 
 ---
 
@@ -143,7 +167,7 @@ L'script comprova el web, crea el repositori `ambenjoan/ambenjoan.github.io`, hi
 code ~/ambenjoan
 ```
 - Edites els fitxers a l'editor.
-- **Ctrl+Maj+B** → comprova el web i el **publica**. Si troba un enllaç trencat o un error a la configuració, s'atura i no publica res.
+- **Ctrl+Maj+B** → actualitza el cercador, comprova el web i el **publica**. Si troba un enllaç trencat o un error a la configuració, s'atura i no publica res.
 - **Ctrl+Maj+P** → «Tasks: Run Task» → més opcions:
   - **Previsualitza el web**: obre el web a `http://localhost:8000` per veure els canvis abans de publicar-los.
   - **Comprova errors**: només fa la comprovació, sense publicar.
@@ -160,7 +184,6 @@ Si més endavant vols una adreça pròpia (per exemple, un domini **.cat**), la 
 
 ## 4. Abans de publicar, revisa
 
-- [ ] Els textos entre claudàtors `[ … ]` que quedin (pàgina de Jocs i 4t d'ESO).
 - [ ] Que les imatges que surten dins els PDF (fotos, il·lustracions) siguin teves, lliures o amb permís per publicar-les.
 - [ ] Que no hi hagi noms, fotos ni treballs d'alumnes sense autorització.
 - [ ] Que el material d'altres autors en citi la procedència.

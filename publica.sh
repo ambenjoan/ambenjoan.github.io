@@ -8,8 +8,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-# 1. Comprovació d'errors (enllaços trencats, noms de fitxer problemàtics)
+# 1. Actualitza el cercador i comprova errors (enllaços trencats, noms de fitxer…)
 if command -v python3 >/dev/null 2>&1; then
+  python3 eines/indexa.py
   python3 eines/comprova.py || { echo; echo "✗ No s'ha publicat res. Corregeix els errors i torna-ho a provar."; exit 1; }
 else
   echo "(Avís: no s'ha trobat python3; se salta la comprovació.)"

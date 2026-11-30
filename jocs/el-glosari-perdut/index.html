@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0b0a">
+<link rel="icon" href="../../imatges/icona.svg" type="image/svg+xml">
+<title>El Glosari perdut</title>
+<style>
+  /* Sala de cafè a la llum de gas: fusta fosca, paper vell i llautó */
+  :root {
+    color-scheme: dark;
+    --fons:#0d0b0a; --panell:#17130f; --panell2:#1f1a15; --vora:#3a2f22; --vora2:#5a4a33;
+    --text:#e6dcc6; --apagat:#9a8d76; --ambre:#d9a441; --ambre2:#f0d696; --verd:#8fae78; --vermell:#c4604a; --paper:#e9dfc8; --tinta:#2a1f17;
+    --f-tit:"Barlow Condensed", "Arial Narrow", Arial, sans-serif; --f-lit:"Spectral", Georgia, serif;
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; height:100%; background:var(--fons); color:var(--text); font-family:var(--f-tit); }
+  button { font:inherit; color:inherit; }
+  #app { min-height:100%; display:flex; flex-direction:column; align-items:center; padding-block:0 12px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+  #barra { width:100%; max-width:1280px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:10px 0; }
+  .logo { font-weight:600; font-size:22px; letter-spacing:.26em; white-space:nowrap; } .logo span { color:var(--ambre); }
+  .xifres { display:flex; gap:6px; margin-left:auto; flex-wrap:wrap; }
+  .xifres div { border:1px solid var(--vora); background:var(--panell); padding:4px 10px; font-size:12px; letter-spacing:.14em; color:var(--apagat); text-transform:uppercase; white-space:nowrap; }
+  .xifres b { color:var(--text); font-size:16px; margin-left:6px; font-variant-numeric:tabular-nums; }
+  .eina { background:var(--panell2); border:1px solid var(--vora2); padding:8px 14px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; font-size:14px; cursor:pointer; min-height:40px; }
+  .eina:hover { border-color:var(--ambre); color:var(--ambre2); }
+  #escena { position:relative; border:1px solid var(--vora2); box-shadow:0 12px 40px rgba(0,0,0,.6); }
+  #cv { display:block; width:100%; height:auto; image-rendering:pixelated; touch-action:manipulation; }
+  #xip { position:absolute; top:2.2%; left:1.6%; background:rgba(14,11,9,.78); border:1px solid #6b5a3a; padding:6px 12px; pointer-events:none; }
+  #xip b { display:block; font-size:13px; letter-spacing:.22em; color:var(--ambre2); text-transform:uppercase; } #xip small { font:italic 12px var(--f-lit); color:#b9ac90; }
+  #etq { position:absolute; background:rgba(14,11,9,.92); border:1px solid #6b5a3a; padding:4px 10px; font:14px var(--f-lit); color:#f3e6c4; white-space:nowrap; pointer-events:none; }
+  #toast { position:absolute; top:3%; left:50%; transform:translateX(-50%); background:rgba(14,11,9,.92); border:1px solid var(--ambre); color:var(--ambre2); padding:6px 14px; font-size:14px; letter-spacing:.06em; pointer-events:none; max-width:90%; text-align:center; }
+  #veu { position:relative; background:var(--panell); border:1px solid var(--vora); border-top:2px solid var(--ambre); padding:12px 18px 14px; min-height:112px; cursor:pointer; }
+  #vNom { font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--ambre); font-size:13px; }
+  #vText { font:italic 20px/1.4 var(--f-lit); color:#f4ead2; margin-top:4px; max-width:70ch; }
+  #vText.buit { color:var(--apagat); font-size:16px; }
+  #vOpcions { display:flex; flex-direction:column; gap:6px; margin-top:10px; }
+  #vOpcions button { text-align:left; background:var(--panell2); border:1px solid var(--vora2); padding:9px 12px; font-size:17px; letter-spacing:.02em; cursor:pointer; }
+  #vOpcions button:hover, #vOpcions button:focus-visible { border-color:var(--ambre); color:var(--ambre2); outline:none; }
+  #vSeg { position:absolute; right:14px; bottom:8px; color:var(--ambre); animation:parp 1.1s steps(2) infinite; } @keyframes parp { 50% { opacity:0; } }
+  #vNota, .nota-epoca { font:italic 14px/1.4 var(--f-lit) !important; color:var(--apagat); margin-top:8px; max-width:80ch; }
+  #vNota .tag, .nota-epoca .tag { font:600 11px var(--f-tit); letter-spacing:.16em; text-transform:uppercase; color:var(--ambre); font-style:normal; border:1px solid var(--vora2); padding:1px 6px; margin-right:6px; }
+  .nota-epoca { border-top:1px solid var(--vora); padding-top:8px; }
+  .poema { white-space:pre-line; font-family:var(--f-lit); font-size:17px; line-height:1.55; }
+  .doc.poema { border-left-color:#5e1f1a; background:#f1e8d4; padding:18px 22px; }
+  .doc .poema { margin:6px 0 10px; }
+  [hidden] { display:none !important; }
+  #modal { position:fixed; inset:0; background:rgba(5,4,3,.84); display:flex; align-items:center; justify-content:center; padding:14px; z-index:10; }
+  #card { background:var(--panell); border:1px solid var(--vora2); border-top:3px solid var(--ambre); width:100%; max-width:720px; max-height:94%; overflow:auto; padding:22px 24px; font-size:17px; }
+  #card h2 { margin:2px 0 10px; font-size:26px; text-transform:uppercase; letter-spacing:.04em; line-height:1.05; text-wrap:balance; }
+  #card p { font-family:var(--f-lit); line-height:1.5; margin:.5em 0; }
+  .eyebrow { font-size:12px; letter-spacing:.22em; color:var(--ambre); text-transform:uppercase; }
+  .peu { margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; }
+  .btn { background:linear-gradient(#e2c58b, #c9a35d); color:#21180e; border:1px solid #f0d9a6; padding:10px 20px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; font-size:16px; cursor:pointer; min-height:44px; }
+  .btn.sec { background:var(--panell2); color:var(--text); border-color:var(--vora2); }
+  .btn:focus-visible, .opcio:focus-visible, .eina:focus-visible { outline:2px solid var(--ambre2); outline-offset:2px; }
+  .pregunta { font-family:var(--f-lit); font-size:19px; line-height:1.4; margin:6px 0 10px; }
+  .opcio { display:block; width:100%; text-align:left; margin:6px 0; padding:11px 14px; font-family:var(--f-lit); font-size:16px; background:var(--panell2); color:var(--text); border:1px solid var(--vora2); cursor:pointer; min-height:46px; }
+  .opcio:hover:not([disabled]) { border-color:var(--ambre); }
+  .opcio.ok { border-color:var(--verd); background:rgba(143,174,120,.15); } .opcio.ko { border-color:var(--vermell); background:rgba(196,96,74,.12); text-decoration:line-through; opacity:.7; }
+  .opcio.sel { border-color:var(--ambre); box-shadow:0 0 0 1px var(--ambre); } .opcio.fix { opacity:.55; }
+  .fb { margin-top:12px; padding:10px 14px; border-left:3px solid; font-weight:600; } .fb.ok { border-color:var(--verd); background:rgba(143,174,120,.1); } .fb.ko { border-color:var(--vermell); background:rgba(196,96,74,.1); }
+  .fb .expl { display:block; font-family:var(--f-lit); font-weight:400; margin-top:4px; }
+  input.resposta { width:100%; font-family:var(--f-lit); font-size:17px; padding:11px; background:#0f0c0a; color:var(--text); border:1px solid var(--vora2); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .grid2 > div { min-width:0; }
+  .petit { font-family:var(--f-tit) !important; font-size:12px; color:var(--apagat); letter-spacing:.14em; }
+  .doc { background:var(--paper); color:var(--tinta); padding:14px 16px; font-family:var(--f-lit); font-size:16px; line-height:1.5; border-left:4px solid #a8553a; margin:8px 0; }
+  .doc.ex { border-left-color:var(--ambre); } .doc h5 { margin:0 0 4px; font-family:var(--f-tit); font-size:18px; letter-spacing:.06em; text-transform:uppercase; }
+  .subtabs { display:flex; gap:6px; flex-wrap:wrap; margin:10px 0 14px; }
+  .subtabs button { background:var(--panell2); border:1px solid var(--vora); padding:8px 16px; letter-spacing:.16em; text-transform:uppercase; font-weight:600; cursor:pointer; color:var(--apagat); }
+  .subtabs button.actiu { border-color:var(--ambre); color:var(--ambre2); }
+  .fitxa { border:1px solid var(--vora); background:var(--panell2); padding:14px; margin:8px 0; } .fitxa.bloc { opacity:.55; }
+  .fitxa h4 { margin:0; font-size:21px; text-transform:uppercase; letter-spacing:.03em; } .capf { display:flex; align-items:center; gap:10px; justify-content:space-between; }
+  .xip { font-size:11px; letter-spacing:.14em; padding:2px 8px; border:1px solid; text-transform:uppercase; white-space:nowrap; } .xip.ok { color:var(--verd); } .xip.no { color:var(--vermell); }
+  .pistes { margin:4px 0 0; padding-left:18px; font-family:var(--f-lit); font-size:15px; line-height:1.45; } .pistes li::marker { color:var(--ambre); }
+  .mapa2 { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:14px; align-items:start; }
+  .mapa2 canvas { width:100%; height:auto; border:1px solid var(--vora2); }
+  .destins { display:flex; flex-direction:column; gap:6px; }
+  .desti { text-align:left; background:var(--panell2); border:1px solid var(--vora2); padding:8px 12px; cursor:pointer; display:block; width:100%; }
+  .desti b { display:block; font-size:18px; letter-spacing:.04em; text-transform:uppercase; } .desti small { display:block; font-size:12px; letter-spacing:.1em; color:var(--apagat); text-transform:uppercase; }
+  .desti i { display:block; font:italic 13.5px/1.35 var(--f-lit); color:#d6c9a8; margin-top:4px; }
+  button.desti:hover { border-color:var(--ambre); } .desti.aqui { border-color:var(--verd); } .desti.bloc { opacity:.45; cursor:default; }
+  #card:has(.mapa2) { max-width:1040px; }
+  @media (max-width:760px) { .mapa2 { grid-template-columns:1fr; } }
+  .stat { display:grid; grid-template-columns:1fr auto; gap:6px 20px; font-size:17px; margin-top:8px; } .stat b { text-align:right; font-variant-numeric:tabular-nums; }
+  .codi { font-family:"Courier New", monospace; letter-spacing:4px; color:var(--ambre2); background:#000; padding:2px 10px; }
+  @media (max-width:700px) { .logo { font-size:16px; letter-spacing:.16em; } .xifres { margin-left:0; } #vText { font-size:17px; } .grid2 { grid-template-columns:1fr; } #xip { display:none; } }
+  @media (prefers-reduced-motion: reduce) { #vSeg { animation:none; } }
+  /* ---- Afegit per al web «Amb en Joan» ----
+     Les lletres es carreguen del sistema (sense Google Fonts), així que
+     es fan servir lletres estretes equivalents i una mica menys d'espaiat. */
+  :root { --f-tit:"Barlow Condensed", "Arial Narrow", "Liberation Sans Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif; }
+  body { font-stretch: condensed; }
+  .logo { letter-spacing:.16em; }
+  .xifres div { letter-spacing:.08em; padding:4px 8px; }
+  .eina { letter-spacing:.08em; padding:8px 12px; }
+  a.eina.tornar { display:inline-flex; align-items:center; justify-content:center; text-decoration:none; color:var(--apagat); min-width:40px; padding:8px 10px; font-size:18px; }
+  a.eina.tornar:hover { color:var(--ambre2); }
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="barra">
+    <a class="eina tornar" href="../index.html" title="Torna a la pàgina de jocs" aria-label="Torna a la pàgina de jocs">←</a>
+    <div class="logo">EL GLOSARI <span>PERDUT</span></div>
+    <div class="xifres"><div><span id="hFullaNom">Glosses</span><b id="hFulla">0/5</b></div><div>Identificats<b id="hIdent">0/2</b></div><div>Documents<b id="hDocs">0/3</b></div><div>Punts<b id="hPunts">0</b></div></div>
+    <button class="eina" id="bObserva" type="button" title="Mostra un moment on hi ha coses per mirar">Observar</button>
+    <button class="eina" id="bMapa" type="button">Mapa</button>
+    <button class="eina" id="bArxiu" type="button">Arxiu</button>
+  </header>
+  <div id="escena">
+    <canvas id="cv" width="640" height="360"></canvas>
+    <div id="xip"><b id="xNom"></b><small id="xSub"></small></div>
+    <div id="etq" hidden></div>
+    <div id="toast" hidden></div>
+  </div>
+  <div id="veu"><div id="vNom"></div><div id="vText"></div><div id="vNota" hidden></div><div id="vOpcions"></div><div id="vSeg" hidden>&#9660;</div></div>
+</div>
+<div id="modal" hidden><div id="card"></div></div>
+<script src="continguts.js"></script>
+<script src="pintura.js"></script>
+<script src="escenes.js"></script>
+<script src="mapa.js"></script>
+<script src="joc.js"></script>
+</body>
+</html>

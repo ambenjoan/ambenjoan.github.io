@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jocs · Amb en Joan</title>
-  <meta name="description" content="Jocs per practicar la llengua catalana: aventura gràfica i altres activitats lúdiques.">
+  <meta name="description" content="Aventures gràfiques per repassar la literatura catalana: El Cau Ferrat perdut (Modernisme) i El Glosari perdut (Noucentisme).">
   <meta name="theme-color" content="#070c09">
   <link rel="icon" href="../imatges/icona.svg" type="image/svg+xml">
   <script src="../js/tema.js"></script>
@@ -20,21 +20,36 @@
         <ol><li><a href="../index.html">Inici</a></li><li aria-current="page">Jocs</li></ol>
       </nav>
       <h1>Jocs</h1>
-      <p>Aprendre jugant: resol enigmes i practica la llengua.</p>
+      <p>Aventures gràfiques per repassar la literatura jugant. Cada joc indica a quin curs i a quina unitat pertany, però hi pot jugar tothom.</p>
     </div>
 
-    <section aria-labelledby="titol-aventura">
-      <h2 id="titol-aventura">Aventura gràfica</h2>
-      <p>[Escriu aquí una descripció breu del joc: de què va, a quin curs va adreçat i què s'hi practica.]</p>
-      <p><a class="boto" href="aventura/index.html">Juga a pantalla completa</a></p>
-      <!-- El joc es desa a la carpeta jocs/aventura. El fitxer principal s'ha de dir index.html -->
-      <iframe class="joc" src="aventura/index.html" title="Aventura gràfica" loading="lazy"></iframe>
+    <!-- Les fitxes dels jocs es generen a partir de js/jocs.js -->
+    <div id="llista-jocs"></div>
+    <noscript><p class="avis">Per veure i jugar als jocs, cal tenir activat JavaScript.</p></noscript>
+
+    <section class="seccio" aria-labelledby="com-es-juga">
+      <h2 id="com-es-juga">Com es juga</h2>
+      <ul>
+        <li>Juga amb el ratolí o amb el dit. En passar per sobre de persones i objectes, apareix què hi pots fer: <strong>parlar</strong>, <strong>examinar</strong>, <strong>mirar</strong> o <strong>marxar</strong>.</li>
+        <li>Els escriptors no et diuen el seu nom: deixen anar pistes, i a cada escena hi ha documents amagats. Tot queda apuntat a l'<strong>Arxiu</strong>.</li>
+        <li>Quan creguis saber qui és algú, digues-l'hi. Si l'encertes, et proposarà unes proves.</li>
+        <li>El botó <strong>Observar</strong> mostra uns segons on hi ha coses per mirar, però cada ús queda comptat.</li>
+        <li>Al final, fes una captura de l'<strong>Arxiu › Progrés</strong> i ensenya-la al professor.</li>
+      </ul>
+      <div class="caixa caixa--atencio">
+        <p class="caixa__titol">Abans de començar</p>
+        <ul>
+          <li>Funciona millor a l'ordinador o al mòbil en <strong>horitzontal</strong>.</li>
+          <li>La partida es desa <strong>al navegador</strong> del dispositiu on jugues. Si canvies d'ordinador o de navegador, començaràs de nou.</li>
+        </ul>
+      </div>
     </section>
   </main>
 
   <footer id="peu" class="peu"></footer>
 
   <script src="../js/configuracio.js"></script>
+  <script src="../js/jocs.js"></script>
   <script src="../js/web.js"></script>
 </body>
 </html>

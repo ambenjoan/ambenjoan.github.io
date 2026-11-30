@@ -84,7 +84,7 @@ const WEB = {
           titol: "La llengua, per tot arreu",
           descripcio: "Origen del català · Neologismes i manlleus · Multilingüisme · Sintagmes i complements · La Renaixença",
           prova: "" },
-        { fitxer: "up2.html", codi: "UP2", publicada: false,
+        { fitxer: "up2.html", codi: "UP2", publicada: true,
           titol: "Els documents administratius",
           descripcio: "La instància i el currículum · L'oració composta · Oclusives i hac · El Modernisme",
           prova: "" },

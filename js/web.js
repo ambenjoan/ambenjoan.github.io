@@ -46,6 +46,11 @@
         </a>
         <div class="capcalera__accions">
           ${selectorTema()}
+          <button class="cerca-boto" type="button" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K">
+            <svg class="cerca-boto__icona" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+            <span class="cerca-boto__text">Cerca</span>
+            <kbd class="cerca-boto__tecla" aria-hidden="true">/</kbd>
+          </button>
           <button class="menu-boto" type="button" aria-expanded="false" aria-controls="menu-principal">
             <span class="menu-boto__icona" aria-hidden="true"></span>
             <span class="menu-boto__text">Menú</span>
@@ -56,6 +61,7 @@
             ${enllacos.map(e => `
               <li><a href="${arrel}${net(e.enllac)}"${e.actiu ? ' aria-current="page"' : ""}>${net(e.text)}</a></li>
             `).join("")}
+            <li class="menu__tema">${selectorTema()}</li>
           </ul>
         </nav>
       </div>`;
@@ -368,12 +374,403 @@
     }
   }
 
+  /* ------------------------------------- SALT A UN APARTAT ------- */
+  // Tanca el diàleg obert i porta l'usuari a l'apartat, amb el focus al títol.
+  function saltaDesDeDialeg(e, dialeg) {
+    const a = e.target.closest("a");
+    if (!a) return;
+    const desti = new URL(a.href, location.href);
+    const mateixaPagina = desti.pathname === location.pathname && desti.hash;
+    dialeg.close();
+    if (!mateixaPagina) return;            // una altra pàgina: el navegador hi va sol
+    const el = document.getElementById(decodeURIComponent(desti.hash.slice(1)));
+    if (!el) return;
+    e.preventDefault();
+    const suau = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    history.pushState(null, "", desti.hash);
+    el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ block: "start", behavior: suau ? "smooth" : "auto" });
+  }
+
+  /* ------------------------------------------------ CERCADOR ------- */
+  // L'índex (js/cerca-index.js) el genera eines/indexa.py en publicar.
+  const DIACRITICS = /[̀-ͯ]/g;
+
+  // Passa a minúscules i treu accents i punts volats, recordant on era cada lletra
+  function normalitza(text) {
+    let n = "";
+    const mapa = [];
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      let r = c === "·" || c === "•" ? "" : c === "’" ? "'" : c.normalize("NFD").replace(DIACRITICS, "").toLowerCase();
+      for (const ch of r) { n += ch; mapa.push(i); }
+    }
+    return { n, mapa };
+  }
+
+  function marca(text, paraules) {
+    const { n, mapa } = normalitza(text);
+    const trams = [];
+    paraules.forEach(p => {
+      let i = n.indexOf(p);
+      while (i !== -1) { trams.push([i, i + p.length]); i = n.indexOf(p, i + p.length); }
+    });
+    if (!trams.length) return net(text);
+    trams.sort((a, b) => a[0] - b[0]);
+    const units = [];
+    trams.forEach(t => {
+      const darrer = units[units.length - 1];
+      if (darrer && t[0] <= darrer[1]) darrer[1] = Math.max(darrer[1], t[1]); else units.push([...t]);
+    });
+    let html = "", pos = 0;
+    units.forEach(([a, b]) => {
+      const ini = mapa[a], fi = mapa[b - 1] + 1;
+      html += net(text.slice(pos, ini)) + "<mark>" + net(text.slice(ini, fi)) + "</mark>";
+      pos = fi;
+    });
+    return html + net(text.slice(pos));
+  }
+
+  let entrades = null;
+  function preparaIndex() {
+    if (entrades || !window.INDEX_CERCA) return;
+    entrades = window.INDEX_CERCA.map(e => ({
+      ...e, nt: normalitza(e.t).n, nr: normalitza(e.r).n, nx: normalitza(e.x)
+    }));
+  }
+
+  function cercaEntrades(consulta) {
+    const paraules = [...new Set(normalitza(consulta).n.split(/[\s,;:.!?¿¡()"«»]+/).filter(p => p.length >= 2))];
+    if (!paraules.length || !entrades) return { paraules, resultats: [], total: 0 };
+    const resultats = [];
+    entrades.forEach(e => {
+      let punts = 0, alContingut = 0;
+      for (const p of paraules) {
+        const aT = e.nt.includes(p), aR = e.nr.includes(p), aX = e.nx.n.includes(p);
+        if (!aT && !aR && !aX) return;
+        if (aT || aX) alContingut++;
+        if (aT) punts += 12 + (new RegExp("(^|[^a-z0-9])" + p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(e.nt) ? 6 : 0);
+        if (aR) punts += 2;
+        if (aX) punts += 1 + Math.min(e.nx.n.split(p).length - 1, 6);
+      }
+      // La ruta (curs › unitat) només suma si alguna paraula és al títol o al text
+      if (!alContingut) return;
+      resultats.push({ e, punts });
+    });
+    resultats.sort((a, b) => b.punts - a.punts);
+    return { paraules, resultats: resultats.slice(0, 25), total: resultats.length };
+  }
+
+  function fragment(e, paraules) {
+    const { n, mapa } = e.nx;
+    let pos = Infinity;
+    paraules.forEach(p => { const i = n.indexOf(p); if (i !== -1 && i < pos) pos = i; });
+    if (pos === Infinity) pos = 0;
+    const iniN = Math.max(0, pos - 70), fiN = Math.min(n.length, pos + 150);
+    if (!n.length) return "";
+    const ini = mapa[iniN], fi = fiN >= n.length ? e.x.length : mapa[fiN];
+    return (ini > 0 ? "…" : "") + marca(e.x.slice(ini, fi), paraules) + (fi < e.x.length ? "…" : "");
+  }
+
+  function cercador() {
+    const boto = document.querySelector(".cerca-boto");
+    if (!boto) return;
+    document.body.insertAdjacentHTML("beforeend", `
+      <dialog class="cerca" id="cerca" aria-label="Cerca al web">
+        <form class="cerca__cap" role="search">
+          <svg class="cerca__icona" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+          <label for="cerca-camp" class="nomes-lector">Cerca al web</label>
+          <input id="cerca-camp" class="cerca__camp" type="search" autocomplete="off" spellcheck="false"
+                 placeholder="Cerca: adjectiu, Verdaguer, diglòssia…" aria-describedby="cerca-estat" aria-controls="cerca-resultats">
+          <button class="cerca__tanca" type="button">Tanca<span class="nomes-lector"> la cerca</span></button>
+        </form>
+        <p class="cerca__estat" id="cerca-estat" role="status" aria-live="polite">Escriu una o més paraules. No cal posar accents.</p>
+        <ul class="cerca__resultats" id="cerca-resultats"></ul>
+      </dialog>`);
+
+    const dialeg = document.getElementById("cerca");
+    const camp = document.getElementById("cerca-camp");
+    const estat = document.getElementById("cerca-estat");
+    const llista = document.getElementById("cerca-resultats");
+    let carregant = false;
+
+    function carregaIndex(despres) {
+      if (window.INDEX_CERCA) { preparaIndex(); despres(); return; }
+      if (carregant) return;
+      carregant = true;
+      estat.textContent = "Carregant el cercador…";
+      const sc = document.createElement("script");
+      sc.src = arrel + "js/cerca-index.js";
+      sc.onload = () => { preparaIndex(); despres(); };
+      sc.onerror = () => { estat.textContent = "No s'ha pogut carregar el cercador. Torna-ho a provar més tard."; };
+      document.head.appendChild(sc);
+    }
+
+    function mostra() {
+      const consulta = camp.value.trim();
+      if (!entrades) return;
+      const { paraules, resultats, total } = cercaEntrades(consulta);
+      if (!paraules.length) {
+        llista.innerHTML = "";
+        estat.textContent = "Escriu una o més paraules. No cal posar accents.";
+        return;
+      }
+      estat.textContent = total
+        ? `${total} ${total === 1 ? "resultat" : "resultats"} per «${consulta}»` + (total > resultats.length ? ` (es mostren els ${resultats.length} més rellevants)` : "")
+        : `Cap resultat per «${consulta}». Prova amb una altra paraula o amb menys paraules.`;
+      llista.innerHTML = resultats.map(({ e }) => `
+        <li><a class="cerca__resultat" href="${net(arrel + e.u)}">
+          <span class="cerca__ruta">${marca(e.r, paraules)}</span>
+          <span class="cerca__titol">${marca(e.t, paraules)}</span>
+          ${e.x ? `<span class="cerca__fragment">${fragment(e, paraules)}</span>` : ""}
+        </a></li>`).join("");
+    }
+
+    function obre() {
+      if (!dialeg.open) dialeg.showModal();
+      camp.focus();
+      camp.select();
+      carregaIndex(mostra);
+    }
+    const tanca = () => dialeg.close();
+
+    boto.addEventListener("click", obre);
+    dialeg.querySelector(".cerca__tanca").addEventListener("click", tanca);
+    dialeg.addEventListener("click", e => { if (e.target === dialeg) tanca(); });
+    llista.addEventListener("click", e => saltaDesDeDialeg(e, dialeg));
+    // Esc tanca el cercador encara que s'estigui escrivint
+    camp.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); tanca(); } });
+
+    let espera;
+    camp.addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(mostra, 90); });
+    dialeg.querySelector("form").addEventListener("submit", e => {
+      e.preventDefault();
+      const primer = llista.querySelector("a");
+      if (primer) primer.click();
+    });
+
+    // Fletxes amunt i avall per moure's pels resultats
+    dialeg.addEventListener("keydown", e => {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      const enllacos = [...llista.querySelectorAll("a")];
+      if (!enllacos.length) return;
+      const i = enllacos.indexOf(document.activeElement);
+      e.preventDefault();
+      if (e.key === "ArrowDown") (enllacos[i + 1] || enllacos[0]).focus();
+      else if (i <= 0) camp.focus();
+      else enllacos[i - 1].focus();
+    });
+
+    // Dreceres: «/» o Ctrl+K obren el cercador
+    document.addEventListener("keydown", e => {
+      const escrivint = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
+      if ((e.key === "/" && !escrivint) || (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey))) {
+        e.preventDefault();
+        obre();
+      }
+    });
+  }
+
+  /* ------------------------------------------- ÍNDEX DE LA PÀGINA -- */
+  function slugJS(text) {
+    return text.normalize("NFD").replace(DIACRITICS, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "apartat";
+  }
+
+  function indexPagina() {
+    if (!cursActual) return;
+    const main = document.getElementById("contingut");
+    const titols = [...main.querySelectorAll("h2, h3")].filter(h => !h.closest(".caixa, details, dialog"));
+    if (titols.length < 3) return;
+
+    titols.forEach(h => {
+      if (h.id) return;
+      let id = slugJS(h.textContent), n = 2;
+      while (document.getElementById(id)) id = `${slugJS(h.textContent)}-${n++}`;
+      h.id = id;
+    });
+
+    // Llista niada: apartats (h2) i temes (h3)
+    let html = "<ol>", obert = false;
+    titols.forEach(h => {
+      const enllac = `<a href="#${h.id}" data-desti="${h.id}">${net(h.textContent.trim())}</a>`;
+      if (h.tagName === "H2") {
+        if (obert) html += "</ol></li>";
+        html += `<li>${enllac}<ol>`;
+        obert = true;
+      } else {
+        if (!obert) { html += "<li><ol>"; obert = true; }
+        html += `<li class="index-pagina__sub">${enllac}</li>`;
+      }
+    });
+    if (obert) html += "</ol></li>";
+    html += "</ol>";
+    html = html.replace(/<ol><\/ol>/g, "");
+
+    // Ordinador: columna lateral fixa
+    const cos = document.createElement("div");
+    cos.className = "pagina__cos";
+    while (main.firstChild) cos.appendChild(main.firstChild);
+    main.appendChild(cos);
+    main.classList.add("amb-index");
+    main.insertAdjacentHTML("beforeend", `
+      <aside class="index-pagina" aria-labelledby="index-pagina-titol">
+        <p class="index-pagina__titol" id="index-pagina-titol">En aquesta pàgina</p>
+        <nav aria-label="Índex de la pàgina">${html}</nav>
+        <a class="index-pagina__amunt" href="#contingut">↑ Torna a dalt</a>
+      </aside>`);
+
+    // Mòbil i tauleta: botons flotants
+    document.body.insertAdjacentHTML("beforeend", `
+      <div class="flotants">
+        <a class="flotant flotant--amunt" href="#contingut" aria-label="Torna a dalt" hidden>↑</a>
+        <button class="flotant" type="button" aria-haspopup="dialog">☰ Índex</button>
+      </div>
+      <dialog class="index-mobil" aria-labelledby="index-mobil-titol">
+        <div class="index-mobil__cap">
+          <p class="index-pagina__titol" id="index-mobil-titol">En aquesta pàgina</p>
+          <button class="cerca__tanca" type="button">Tanca<span class="nomes-lector"> l'índex</span></button>
+        </div>
+        <nav aria-label="Índex de la pàgina">${html}</nav>
+      </dialog>`);
+    document.body.classList.add("te-flotants");
+
+    const dialeg = document.querySelector(".index-mobil");
+    document.querySelector(".flotants button").addEventListener("click", () => dialeg.showModal());
+    dialeg.querySelector(".cerca__tanca").addEventListener("click", () => dialeg.close());
+    dialeg.addEventListener("click", e => {
+      if (e.target === dialeg) dialeg.close(); else saltaDesDeDialeg(e, dialeg);
+    });
+
+    const amunt = document.querySelector(".flotant--amunt");
+    const actualitzaAmunt = () => { amunt.hidden = window.scrollY < 500; };
+    window.addEventListener("scroll", actualitzaAmunt, { passive: true });
+    actualitzaAmunt();
+
+    // Ressalta l'apartat que s'està llegint
+    const enllacos = [...document.querySelectorAll(".index-pagina a[data-desti], .index-mobil a[data-desti]")];
+    const marcaActiu = id => enllacos.forEach(a => {
+      if (a.dataset.desti === id) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+    });
+    // L'apartat actiu és el darrer títol que ja ha passat per davall de la capçalera
+    let pendent = false;
+    function actualitzaActiu() {
+      pendent = false;
+      let actiu = titols[0];
+      for (const h of titols) {
+        if (h.getBoundingClientRect().top <= 130) actiu = h; else break;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) actiu = titols[titols.length - 1];
+      marcaActiu(actiu.id);
+    }
+    window.addEventListener("scroll", () => {
+      if (!pendent) { pendent = true; requestAnimationFrame(actualitzaActiu); }
+    }, { passive: true });
+    actualitzaActiu();
+  }
+
+  /* ------------------------------------------------ JOCS ----------- */
+  // La llista de jocs és a js/jocs.js
+  function unitatDeJoc(j) {
+    const curs = trobaCurs(j.curs);
+    const u = curs && j.unitat ? curs.unitats.find(x => x.fitxer === j.unitat) : null;
+    return { curs, u };
+  }
+
+  function llistaJocs() {
+    const lloc = document.getElementById("llista-jocs");
+    if (!lloc) return;
+    const jocs = window.JOCS || [];
+    if (!jocs.length) { lloc.innerHTML = '<p class="avis">Encara no hi ha jocs.</p>'; return; }
+    const cursosAmbJocs = cursos.filter(c => jocs.some(j => j.curs === c.id));
+    lloc.innerHTML = cursosAmbJocs.map(c => `
+      <section class="seccio" aria-labelledby="jocs-${net(c.id)}">
+        <h2 id="jocs-${net(c.id)}">${net(c.nom)}</h2>
+        <div class="jocs">
+          ${jocs.filter(j => j.curs === c.id).map(j => {
+            const { u } = unitatDeJoc(j);
+            const relacio = u
+              ? (u.publicada
+                  ? `<a href="${arrel}cursos/${net(c.id)}/${net(u.fitxer)}">${net(u.codi || "")}. ${net(u.titol)}</a>`
+                  : `${net(u.codi || "")}. ${net(u.titol)}`)
+              : "";
+            return `
+            <article class="joc-fitxa" aria-labelledby="joc-${net(j.carpeta)}">
+              <a class="joc-fitxa__imatge" href="${net(j.carpeta)}/index.html" tabindex="-1" aria-hidden="true">
+                <img src="${net(j.carpeta)}/portada.jpg" alt="" width="960" height="540" loading="lazy">
+              </a>
+              <div class="joc-fitxa__cos">
+                <p class="joc-fitxa__part">${net(j.part || "")}</p>
+                <h3 id="joc-${net(j.carpeta)}" class="joc-fitxa__titol">${net(j.titol)}</h3>
+                <p>${net(j.descripcio)}</p>
+                ${j.detall ? `<p class="joc-fitxa__detall">${net(j.detall)}</p>` : ""}
+                ${relacio ? `<p class="joc-fitxa__detall">Forma part del temari de ${net(c.nom)} · ${relacio}</p>` : ""}
+                <p><a class="boto" href="${net(j.carpeta)}/index.html">▶ Juga a «${net(j.titol)}»</a></p>
+              </div>
+            </article>`;
+          }).join("")}
+        </div>
+      </section>`).join("");
+    // Si s'hi arriba des del cercador (#joc-…), porta l'usuari a la fitxa ara que ja existeix
+    if (location.hash) {
+      const desti = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (desti) requestAnimationFrame(() => desti.scrollIntoView({ block: "start" }));
+    }
+  }
+
+  // A cada unitat de programació, avisa si hi ha un joc relacionat
+  function jocDeLaUnitat() {
+    if (!cursActual || !unitatActual) return;
+    const pinta = () => {
+      const jocs = (window.JOCS || []).filter(j => j.curs === cursActual && j.unitat === unitatActual);
+      const cap = document.querySelector(".capcalera-pagina");
+      if (!jocs.length || !cap) return;
+      cap.insertAdjacentHTML("afterend", jocs.map(j => `
+        <aside class="joc-avis" aria-label="Joc d'aquesta unitat">
+          <img src="${arrel}jocs/${net(j.carpeta)}/portada.jpg" alt="" width="160" height="90" loading="lazy">
+          <div>
+            <p class="joc-avis__etiqueta">Joc d'aquesta unitat · ${net(j.part || "")}</p>
+            <p class="joc-avis__titol">${net(j.titol)}</p>
+          </div>
+          <a class="boto" href="${arrel}jocs/${net(j.carpeta)}/index.html">▶ Juga</a>
+        </aside>`).join(""));
+    };
+    if (window.JOCS) { pinta(); return; }
+    const sc = document.createElement("script");
+    sc.src = arrel + "js/jocs.js";
+    sc.onload = pinta;
+    document.head.appendChild(sc);
+  }
+
+  /* --------------------------------------- TAULES AL MÒBIL --------- */
+  // Les taules de 3 columnes o més es mostren com a fitxes a les pantalles estretes:
+  // cada cel·la porta el nom de la seva columna.
+  function taulesMobil() {
+    document.querySelectorAll("main table").forEach(t => {
+      const caps = [...t.querySelectorAll("thead th")].map(th => th.textContent.trim());
+      if (caps.length < 3) return;
+      t.classList.add("apila");
+      t.querySelectorAll("tbody tr").forEach(tr => {
+        let col = 0;
+        [...tr.children].forEach(c => {
+          c.dataset.l = caps[col] || "";
+          col += c.colSpan || 1;
+        });
+      });
+    });
+  }
+
   /* ---------------------------------------------- INICI ------------ */
   capcalera();
   peu();
   llistaCursos();
   llistaUnitats();
+  llistaJocs();
+  jocDeLaUnitat();
+  taulesMobil();
   navegacioUnitat();
+  indexPagina();
+  cercador();
   videos();
   enllacosExterns();
   pluja();
