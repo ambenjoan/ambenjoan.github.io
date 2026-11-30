@@ -1,0 +1,9 @@
+{
+  // Corrector LTeX+ (si el tens instal·lat): revisa els .md en català balear
+  "ltex.language": "ca-ES-balear",
+  // Els fitxers generats automàticament no s'han d'editar a mà
+  "files.readonlyInclude": {
+    "js/cerca-index.js": true,
+    "js/dates.js": true
+  }
+}

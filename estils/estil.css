@@ -576,6 +576,12 @@ th { background: var(--fons-2); font-family: var(--lletra-codi); color: var(--ac
 .dades-up li { max-width: none; }
 .dades-up strong { color: var(--accent); font-weight: 700; }
 
+/* Data de la darrera actualització (la posa js/dates.js) */
+.actualitzat { margin: 3rem 0 0; font-family: var(--lletra-codi); font-size: 0.85rem; color: var(--text-suau); }
+.unitat__data { font-family: var(--lletra-codi); font-size: 0.8rem; color: var(--text-suau); margin-top: 0.25rem; }
+.unitat__nou { display: inline-block; padding: 0 0.4rem; margin-right: 0.3rem; border-radius: 0.25rem;
+               background: var(--accent); color: var(--sobre-accent); font-weight: 700; }
+
 /* Cada bloc de la UP: tipus de text, gramàtica, llengües... */
 .bloc { border-top: 1px dashed var(--vora); margin-top: 3rem; padding-top: 0.5rem; }
 .bloc > h2 { margin-top: 0.8em; }
@@ -744,9 +750,38 @@ cite { font-style: italic; }
 
 /* ---------------------------------------------- 9. IMPRESSIÓ ------- */
 /* Si un alumne imprimeix una unitat, surt en blanc i negre i sense menú */
+/* ======================================== 3e. FITXES IMPRIMIBLES */
+.boto-imprimeix {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: transparent; color: var(--text-suau);
+  border: 1px solid var(--vora); border-radius: var(--radi);
+  padding: 0.25rem 0.6rem; min-height: 2rem;
+  font: inherit; font-family: var(--lletra-codi); font-size: 0.8rem; cursor: pointer;
+}
+.boto-imprimeix:hover { color: var(--accent); border-color: var(--accent-suau); }
+.boto-imprimeix__icona { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; flex: none; }
+.bloc__tema .boto-imprimeix { margin-left: auto; align-self: center; }
+.boto-imprimeix--tot { margin-top: 0.75rem; }
+.dialeg-fitxa {
+  width: min(30rem, calc(100vw - 2rem)); padding: 1.25rem 1.4rem;
+  background: var(--fons); border: 1px solid var(--accent-suau); border-radius: 6px;
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.5);
+}
+.dialeg-fitxa h2 { margin: 0 0 0.4rem; font-size: 1.2rem; }
+.dialeg-fitxa h2::before { content: none; }
+.dialeg-fitxa__que { color: var(--text-suau); font-size: 0.92rem; margin: 0 0 1rem; }
+.dialeg-fitxa label { display: flex; gap: 0.6rem; align-items: center; margin: 0.5rem 0; cursor: pointer; }
+.dialeg-fitxa input { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); flex: none; }
+.dialeg-fitxa__nota { font-size: 0.85rem; color: var(--text-suau); margin: 1rem 0; }
+.dialeg-fitxa__botons { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.dialeg-fitxa__botons .boto { cursor: pointer; }
+#fitxa-impressio { display: none; }
+
 @media print {
   :root, :root[data-tema] { --fons: #fff; --fons-2: #fff; --fons-3: #fff; --text: #000; --text-suau: #333; --text-fort: #000;
     --accent: #000; --accent-suau: #555; --sobre-accent: #fff; --vora: #999; }
+  :root, :root[data-tema] { color-scheme: light; }
+  html, body { background: #fff !important; }
   .selector-tema { display: none !important; }
   .capcalera, .peu, .navegacio-unitat, .portada canvas, .pluja-boto, .video, .salta, .index-up,
   .index-pagina, .flotants, dialog { display: none !important; }
@@ -774,3 +809,49 @@ cite { font-style: italic; }
 
 /* Primer bloc d'una UP just davall de la capçalera: sense doble línia */
 .capcalera-pagina + .bloc { border-top: 0; margin-top: 1rem; padding-top: 0; }
+
+/* Fitxa d'exercicis impresa (botó «Imprimeix els exercicis») */
+@media print {
+  @page { margin: 1.6cm 1.5cm; }
+  html.imprimint-fitxa body > *:not(#fitxa-impressio) { display: none !important; }
+  html.imprimint-fitxa #fitxa-impressio { display: block; }
+  .boto-imprimeix { display: none !important; }
+  .fitxa { font-size: 11pt; line-height: 1.45; color: #000; }
+  .fitxa * { max-width: none; }
+  .fitxa__cap { border-bottom: 1.5pt solid #000; padding-bottom: 0.5rem; margin-bottom: 1rem; }
+  .fitxa__materia { margin: 0; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.06em; }
+  .fitxa__titol { margin: 0.15rem 0 0; font-size: 13pt; font-weight: 700; }
+  .fitxa__dades { display: flex; gap: 1.2rem; margin-top: 0.9rem; }
+  .fitxa__camp { display: flex; flex: 1; gap: 0.4rem; white-space: nowrap; }
+  .fitxa__camp::after { content: ""; flex: 1; border-bottom: 0.75pt solid #000; }
+  .fitxa__camp--nom { flex: 3; }
+  .fitxa__tema { font-size: 12pt; margin: 1.2rem 0 0.5rem; break-after: avoid; }
+  .fitxa__tema::before { content: none; }
+  .fitxa .practica { border: 0.75pt solid #000; border-radius: 0; margin: 0 0 0.9rem; break-inside: auto; background: none; }
+  .fitxa .practica__cap { background: none; border-bottom: 0.75pt solid #000; padding: 0.3rem 0.6rem; }
+  .fitxa .practica__titol { color: #000; }
+  .fitxa .practica__cos { padding: 0.5rem 0.7rem 0.2rem; }
+  .fitxa .enunciat { color: #000; break-after: avoid; }
+  .fitxa .enunciat__num { color: #000; }
+  .fitxa li { break-inside: avoid; }
+  .fitxa .llista-oracions--columnes { columns: 2; column-gap: 2rem; }
+  .fitxa .text-exercici { background: none; border: 0; padding: 0; line-height: 2; }
+  .fitxa .buit { color: transparent; border-bottom: 0.75pt solid #000; letter-spacing: 0.3em; }
+  .fitxa .caixa { border-color: #000; background: none; }
+  .fitxa .caixa, .fitxa .caixa * { color: #000 !important; }
+  .fitxa .analisi .seg, .fitxa .seg > span, .fitxa .seg small { color: #000; border-color: #000; }
+  .fitxa__peu { margin-top: 1rem; font-size: 8pt; color: #555; }
+  /* Línies per escriure (vores reals: s'imprimeixen sempre nítides) */
+  .fitxa--espai .llista-oracions { columns: 1 !important; }
+  .fitxa--espai .llista-oracions li::after,
+  .fitxa--espai .enunciat:has(+ .enunciat)::after,
+  .fitxa--espai .practica__cos > .enunciat:last-child::after {
+    content: ""; display: block; height: 1.1rem; margin: 0.85rem 0 0.35rem;
+    border-top: 0.6pt solid #777; border-bottom: 0.6pt solid #777;
+  }
+  .fitxa--espai .enunciat:has(+ .enunciat)::after,
+  .fitxa--espai .practica__cos > .enunciat:last-child::after {
+    height: 2.3rem; margin-top: 1.1rem;
+    background: linear-gradient(#777, #777) center / 100% 0.6pt no-repeat;
+  }
+}

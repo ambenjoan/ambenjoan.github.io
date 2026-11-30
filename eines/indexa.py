@@ -18,7 +18,7 @@ SORTIDA = ARREL / "js" / "cerca-index.js"
 
 # Pàgines que no surten al cercador
 EXCLOSES = {"404.html", "avis-legal.html", "privacitat.html", "accessibilitat.html"}
-CARPETES_EXCLOSES = {".git", ".vscode", "eines", "plantilles", "aventura"}
+CARPETES_EXCLOSES = {".git", ".vscode", "eines", "plantilles", "continguts"}
 NOM_WEB = "Amb en Joan"
 MAX_TEXT = 20000  # caràcters de text per apartat
 

@@ -20,14 +20,14 @@
     {
       "label": "Comprova errors",
       "type": "shell",
-      "command": "python3 eines/indexa.py && python3 eines/comprova.py",
+      "command": "python3 eines/construeix.py && python3 eines/indexa.py && python3 eines/dates.py && python3 eines/comprova.py",
       "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
       "problemMatcher": []
     },
     {
       "label": "Previsualitza el web",
       "type": "shell",
-      "command": "python3 eines/indexa.py ; (sleep 1 && xdg-open http://localhost:8000) & python3 -m http.server 8000",
+      "command": "python3 eines/construeix.py ; python3 eines/indexa.py ; python3 eines/dates.py ; (sleep 1 && xdg-open http://localhost:8000) & python3 -m http.server 8000",
       "isBackground": true,
       "presentation": { "reveal": "always", "panel": "dedicated" },
       "problemMatcher": []

@@ -11,7 +11,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlparse, unquote
 
 ARREL = Path(__file__).resolve().parent.parent
-IGNORA = {".git", ".vscode", "eines", "plantilles"}
+IGNORA = {".git", ".vscode", "eines", "plantilles", "continguts"}
 errors, avisos = [], []
 
 class Enllacos(HTMLParser):

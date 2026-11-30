@@ -8,10 +8,14 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-# 1. Actualitza el cercador i comprova errors (enllaços trencats, noms de fitxer…)
+# 1. Genera les unitats escrites en Markdown (continguts/), actualitza el cercador
+#    i les dates, i comprova errors (enllaços trencats, noms de fitxer…)
+atura() { echo; echo "✗ No s'ha publicat res. Corregeix els errors i torna-ho a provar."; exit 1; }
 if command -v python3 >/dev/null 2>&1; then
+  python3 eines/construeix.py || atura
   python3 eines/indexa.py
-  python3 eines/comprova.py || { echo; echo "✗ No s'ha publicat res. Corregeix els errors i torna-ho a provar."; exit 1; }
+  python3 eines/dates.py
+  python3 eines/comprova.py || atura
 else
   echo "(Avís: no s'ha trobat python3; se salta la comprovació.)"
 fi

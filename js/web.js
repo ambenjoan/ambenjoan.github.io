@@ -742,6 +742,214 @@
     document.head.appendChild(sc);
   }
 
+  /* ------------------------------- DATA DE LA DARRERA ACTUALITZACIÓ */
+  // Les dates les calcula eines/dates.py en publicar (js/dates.js).
+  const MESOS = ["gener", "febrer", "març", "abril", "maig", "juny", "juliol",
+                 "agost", "setembre", "octubre", "novembre", "desembre"];
+  function dataLlarga(iso) {
+    const [a, m, d] = iso.split("-").map(Number);
+    const mes = MESOS[m - 1];
+    return `${d} ${/^[aeiou]/.test(mes) ? "d'" : "de "}${mes} de ${a}`;
+  }
+  function diesDes(iso) {
+    const [a, m, d] = iso.split("-").map(Number);
+    const avui = new Date(); avui.setHours(0, 0, 0, 0);
+    return Math.round((avui - new Date(a, m - 1, d)) / 86400000);
+  }
+  const temps = iso => `<time datetime="${net(iso)}">${net(dataLlarga(iso))}</time>`;
+
+  function datesActualitzacio() {
+    const main = document.querySelector("main");
+    if (!main || seccio === "error") return;
+    const pinta = () => {
+      const D = window.DATES || {};
+      const valides = Object.values(D).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v));
+      // Camí d'aquesta pàgina dins el web (p. ex. "cursos/4-eso/up1.html")
+      let rel = location.pathname.slice(new URL(arrel || "./", location.href).pathname.length);
+      if (rel === "" || rel.endsWith("/")) rel += "index.html";
+      try { rel = decodeURIComponent(rel); } catch (e) { /* camí estrany: es deixa com està */ }
+      const propia = D[rel];
+
+      if (seccio === "inici" && valides.length) {
+        const darrera = valides.sort().pop();
+        main.insertAdjacentHTML("beforeend", `<p class="actualitzat contenidor">Darrera actualització del web: ${temps(darrera)}</p>`);
+      } else if (/^\d{4}-\d{2}-\d{2}$/.test(propia || "")) {
+        const dades = document.querySelector(".dades-up");
+        if (dades) {
+          dades.insertAdjacentHTML("beforeend", `<li class="dades-up__data">Actualitzada el ${temps(propia)}</li>`);
+        } else {
+          const nav = document.getElementById("navegacio-unitat");
+          const p = `<p class="actualitzat">Pàgina actualitzada el ${temps(propia)}</p>`;
+          nav ? nav.insertAdjacentHTML("beforebegin", p) : main.insertAdjacentHTML("beforeend", p);
+        }
+      }
+
+      // Llista d'unitats d'un curs: data de cada unitat i avís de novetat (7 dies)
+      if (cursActual) {
+        document.querySelectorAll("#llista-unitats .unitat__enllac").forEach(a => {
+          const d = D[`cursos/${cursActual}/${a.getAttribute("href")}`];
+          if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+          const nou = diesDes(d) <= 7 ? `<span class="unitat__nou">Novetat</span> ` : "";
+          const cos = a.querySelector(".unitat__cos");
+          if (cos) cos.insertAdjacentHTML("beforeend", `<span class="unitat__data">${nou}Actualitzada el ${temps(d)}</span>`);
+        });
+      }
+    };
+    if (window.DATES) { pinta(); return; }
+    const sc = document.createElement("script");
+    sc.src = arrel + "js/dates.js";
+    sc.onload = pinta;
+    document.head.appendChild(sc);
+  }
+
+  /* ---------------------------------------- FITXES IMPRIMIBLES ----- */
+  // A cada tema amb exercicis (.practica) hi ha un botó que imprimeix només
+  // els exercicis, en blanc i negre, amb una capçalera per posar-hi el nom.
+  function imprimeixFitxes() {
+    const main = document.querySelector("main");
+    if (!main) return;
+    const practiques = [...main.querySelectorAll(".practica")];
+    if (!practiques.length) return;
+
+    // Agrupa els exercicis per tema (o per apartat, si no hi ha temes)
+    const grups = [];
+    // Tema d'un bloc d'exercicis: el .tema que el conté o, si la pàgina no en
+    // fa servir, la capçalera de tema (.bloc__tema) anterior dins el mateix apartat.
+    function temaDe(p) {
+      const t = p.closest(".tema");
+      if (t) return { arrel: t, cap: t.querySelector(".bloc__tema"), h: t.querySelector("h3") };
+      let n = p;
+      while (n.parentElement && !n.parentElement.matches(".bloc, main")) n = n.parentElement;
+      for (let e = n.previousElementSibling; e; e = e.previousElementSibling) {
+        if (e.matches(".bloc__tema")) return { arrel: e, cap: e, h: e.querySelector("h3") };
+        if (e.matches("h2")) break;
+      }
+      const b = p.closest(".bloc") || main;
+      return { arrel: b, cap: null, h: b.querySelector("h2") };
+    }
+    practiques.forEach(p => {
+      const tema = temaDe(p);
+      let g = grups.find(x => x.arrel === tema.arrel);
+      if (!g) {
+        g = { arrel: tema.arrel, cap: tema.cap, titol: tema.h ? tema.h.textContent.trim() : "", blocs: [] };
+        grups.push(g);
+      }
+      g.blocs.push(p);
+    });
+
+    const curs = trobaCurs(cursActual);
+    const unitat = curs && unitatActual ? curs.unitats.find(u => u.fitxer === unitatActual) : null;
+    const h1 = main.querySelector("h1");
+    const titolPagina = unitat ? `${unitat.codi ? unitat.codi + ". " : ""}${unitat.titol}` : (h1 ? h1.textContent.trim() : "");
+    const materia = [typeof WEB !== "undefined" && WEB.assignatura, curs && curs.nom].filter(Boolean).join(" · ");
+
+    // Opcions (es recorden en aquest navegador)
+    let opcions = { cap: true, espai: false };
+    try { Object.assign(opcions, JSON.parse(localStorage.getItem("fitxa") || "{}")); } catch (e) { /* sense memòria */ }
+
+    document.body.insertAdjacentHTML("beforeend", `
+      <dialog id="dialeg-fitxa" class="dialeg-fitxa" aria-labelledby="dialeg-fitxa-titol">
+        <form method="dialog">
+          <h2 id="dialeg-fitxa-titol">Imprimeix els exercicis</h2>
+          <p class="dialeg-fitxa__que"></p>
+          <label><input type="checkbox" name="cap"> Capçalera amb nom, grup i data</label>
+          <label><input type="checkbox" name="espai"> Línies per escriure les respostes</label>
+          <p class="dialeg-fitxa__nota">S'imprimeix en blanc i negre, sense menús ni colors de fons.
+            Al diàleg del navegador també pots triar «Desa com a PDF».</p>
+          <div class="dialeg-fitxa__botons">
+            <button class="boto" value="imprimeix">Imprimeix</button>
+            <button class="boto boto--secundari" value="cancel">Cancel·la</button>
+          </div>
+        </form>
+      </dialog>`);
+    const dialeg = document.getElementById("dialeg-fitxa");
+    const form = dialeg.querySelector("form");
+    let seleccio = [];
+
+    function obre(gs, descripcio) {
+      seleccio = gs;
+      dialeg.querySelector(".dialeg-fitxa__que").textContent = descripcio;
+      form.cap.checked = !!opcions.cap;
+      form.espai.checked = !!opcions.espai;
+      dialeg.showModal();
+    }
+
+    dialeg.addEventListener("close", () => {
+      if (dialeg.returnValue !== "imprimeix") return;
+      opcions = { cap: form.cap.checked, espai: form.espai.checked };
+      try { localStorage.setItem("fitxa", JSON.stringify(opcions)); } catch (e) { /* sense memòria */ }
+      imprimeix(seleccio);
+    });
+
+    function imprimeix(gs) {
+      document.getElementById("fitxa-impressio")?.remove();
+      const fitxa = document.createElement("div");
+      fitxa.id = "fitxa-impressio";
+      fitxa.className = "fitxa" + (opcions.espai ? " fitxa--espai" : "");
+      const unic = gs.length === 1;
+      fitxa.innerHTML = `
+        <div class="fitxa__cap">
+          <p class="fitxa__materia">${net(materia)}</p>
+          <p class="fitxa__titol">${net(titolPagina)}${unic && gs[0].titol ? " — " + net(gs[0].titol) : ""}</p>
+          ${opcions.cap ? `<div class="fitxa__dades">
+            <span class="fitxa__camp fitxa__camp--nom">Nom i llinatges:</span>
+            <span class="fitxa__camp">Grup:</span>
+            <span class="fitxa__camp">Data:</span></div>` : ""}
+        </div>`;
+      gs.forEach(g => {
+        const sec = document.createElement("section");
+        sec.className = "fitxa__grup";
+        if (!unic && g.titol) sec.insertAdjacentHTML("beforeend", `<h2 class="fitxa__tema">${net(g.titol)}</h2>`);
+        g.blocs.forEach(b => {
+          const c = b.cloneNode(true);
+          c.removeAttribute("id");
+          c.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+          c.querySelectorAll(".practica__etiqueta").forEach(e => e.remove());
+          sec.appendChild(c);
+        });
+        fitxa.appendChild(sec);
+      });
+      fitxa.insertAdjacentHTML("beforeend", `<p class="fitxa__peu">${net(location.host + location.pathname)}</p>`);
+      document.body.appendChild(fitxa);
+      document.documentElement.classList.add("imprimint-fitxa");
+      const neteja = () => {
+        document.documentElement.classList.remove("imprimint-fitxa");
+        fitxa.remove();
+        window.removeEventListener("afterprint", neteja);
+      };
+      window.addEventListener("afterprint", neteja);
+      window.print();
+    }
+
+    const boto = text => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "boto-imprimeix";
+      b.innerHTML = `<svg class="boto-imprimeix__icona" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>${net(text)}`;
+      return b;
+    };
+
+    grups.forEach(g => {
+      const n = g.blocs.length;
+      const b = boto("Imprimeix els exercicis");
+      if (g.titol) b.setAttribute("aria-label", `Imprimeix els exercicis: ${g.titol}`);
+      b.addEventListener("click", () => obre([g], `${g.titol || titolPagina} · ${n} ${n === 1 ? "bloc" : "blocs"} d'exercicis`));
+      if (g.cap) g.cap.appendChild(b);
+      else {
+        const h = g.arrel.querySelector("h2, h3");
+        h ? h.insertAdjacentElement("afterend", b) : g.arrel.prepend(b);
+      }
+    });
+
+    const capPagina = main.querySelector(".capcalera-pagina");
+    if (capPagina && grups.length > 1) {
+      const b = boto("Imprimeix tots els exercicis de la unitat");
+      b.classList.add("boto-imprimeix--tot");
+      b.addEventListener("click", () => obre(grups, `${titolPagina} · tots els exercicis (${grups.length} temes)`));
+      capPagina.appendChild(b);
+    }
+  }
+
   /* --------------------------------------- TAULES AL MÒBIL --------- */
   // Les taules de 3 columnes o més es mostren com a fitxes a les pantalles estretes:
   // cada cel·la porta el nom de la seva columna.
@@ -769,6 +977,8 @@
   jocDeLaUnitat();
   taulesMobil();
   navegacioUnitat();
+  datesActualitzacio();
+  imprimeixFitxes();
   indexPagina();
   cercador();
   videos();

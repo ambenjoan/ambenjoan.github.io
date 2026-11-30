@@ -17,10 +17,13 @@ web/
 │   ├── tema.js             ← llista de temes de colors
 │   ├── jocs.js             ← llista de jocs
 │   ├── cerca-index.js      ← contingut del cercador (generat automàticament)
+│   ├── dates.js            ← data d'actualització de cada pàgina (generat automàticament)
 │   └── web.js              ← funcionament (no cal tocar-lo)
 ├── estils/
 │   └── estil.css           ← colors i aspecte
 ├── imatges/                ← imatges generals del web
+├── continguts/             ← ★ unitats escrites en Markdown (vegeu l'apartat 3)
+│   └── 4-eso/up3/…         ← es converteixen soles en cursos/4-eso/up3.html
 ├── cursos/
 │   ├── 1-eso/
 │   │   ├── index.html      ← pàgina del curs (lectures, avaluació)
@@ -32,10 +35,14 @@ web/
 │   ├── el-cau-ferrat-perdut/  ← Part I (Modernisme)
 │   └── el-glosari-perdut/     ← Part II (Noucentisme)
 ├── plantilles/
-│   └── up.html             ← plantilla per a UP noves (amb exemples de tot)
+│   ├── unitat-markdown/    ← ★ model d'unitat en Markdown (per copiar a continguts/)
+│   └── up.html             ← plantilla d'UP en HTML (amb exemples de tot)
 ├── eines/
+│   ├── construeix.py       ← converteix continguts/ en pàgines (s'executa sol en publicar)
 │   ├── comprova.py         ← detecta enllaços trencats i errors abans de publicar
 │   ├── indexa.py           ← actualitza el cercador (s'executa sol en publicar)
+│   ├── dates.py            ← calcula les dates d'actualització (s'executa sol)
+│   ├── vendor/markdown/    ← biblioteca Python-Markdown (llicència BSD; no la toquis)
 │   └── primera-publicacio.sh ← crea el repositori a GitHub (només un cop)
 ├── publica.sh              ← publica els canvis (Ctrl+Maj+B a l'editor)
 └── .vscode/tasks.json      ← tasques de l'editor (publicar, previsualitzar…)
@@ -51,6 +58,8 @@ web/
 Obre `js/configuracio.js` i canvia `titol`, `assignatura` i `cursEscolar`.
 
 ### Publicar una unitat de programació nova (per exemple, la UP3)
+La manera més ràpida és escriure-la en **Markdown** (apartat 3). Si la vols fer directament en HTML:
+
 1. Copia `plantilles/up.html` dins la carpeta del curs (`cursos/1-eso/`).
 2. Canvia-li el nom: `up3.html`.
 3. Obre-la i canvia, a l'etiqueta `<body>`, `data-unitat="up3.html"`. Canvia també `UPX`, el títol, l'entradeta i les dates de la prova.
@@ -114,6 +123,16 @@ El vídeo no es carrega fins que l'alumne hi fa clic. Així el web és més ràp
 - **Índex de la pàgina**: a les pàgines de curs i d'UP surt sol a partir dels títols `<h2>` (apartats) i `<h3>` (temes). A l'ordinador és una columna a la dreta que ressalta l'apartat que s'està llegint; al mòbil és un botó flotant «Índex» i una fletxa per tornar a dalt.
 - Perquè funcionin, cada títol necessita un identificador (`id="..."`). **No cal que el posis tu**: en publicar, l'eina l'afegeix sola als títols nous.
 
+### Fitxes d'exercicis per imprimir (automàtiques)
+A cada tema que té un bloc **✎ Practicam** surt un botó **«Imprimeix els exercicis»**, i a dalt de cada UP, **«Imprimeix tots els exercicis de la unitat»**. Imprimeixen només els exercicis, en blanc i negre i sense menús, amb una capçalera per posar-hi el nom, el grup i la data. Abans d'imprimir es pot triar:
+- **Capçalera amb nom, grup i data** (activada per defecte).
+- **Línies per escriure les respostes**: afegeix dues línies davall de cada oració i unes quantes després de cada pregunta oberta. Gasta més paper.
+
+Els buits (`____`) surten com una ratlla per escriure-hi a sobre. No cal fer res perquè funcioni: qualsevol bloc `<div class="practica">` (o «Practicam» d'una unitat en Markdown) en té. Amb **Ctrl+P** el navegador continua imprimint la pàgina sencera (teoria inclosa), també en blanc i negre.
+
+### Data d'actualització (automàtica)
+Cada pàgina mostra quan es va actualitzar per darrera vegada, i a la pàgina de cada curs cada unitat porta la seva data i l'etiqueta **Novetat** durant 7 dies. La data surt sola de l'historial de GitHub en publicar (`eines/dates.py` → `js/dates.js`): una unitat també compta com a actualitzada quan hi canvies un material (`materials/up3-…`). No l'has de tocar mai.
+
 ### Canviar els colors i els temes
 El web té tres temes que l'alumnat pot triar amb els botons rodons de la capçalera: **verd** (per defecte), **vermell fosc** i **crema**. El navegador recorda el tema triat.
 
@@ -135,26 +154,143 @@ L'eina de comprovació (Ctrl+Maj+B) avisa si a `js/jocs.js` hi ha un error o si 
 
 ---
 
-## 3. Publicar i actualitzar el web des de CachyOS
+## 3. Escriure les unitats en Markdown (la manera ràpida)
+
+En lloc d'escriure HTML, pots fer les unitats amb **fitxers Markdown (.md)**, els mateixos que exporta Google Docs. En publicar, `eines/construeix.py` els converteix en la pàgina de la unitat, amb l'aspecte de sempre: índex, cercador, exercicis, fitxes imprimibles, mode mòbil…
+
+### 3.1 On van els fitxers
+Una carpeta per unitat dins `continguts/<curs>/`, i dins, **una carpeta per apartat** i **un fitxer per tema**:
+
+```
+continguts/
+└── 4-eso/
+    └── up3/
+        ├── unitat.md                    ← (opcional) una o dues frases de presentació
+        ├── 1-gramatica/
+        │   ├── 1-subjecte-i-predicat.md
+        │   └── 2-complements-del-verb.md
+        ├── 2-ortografia/
+        │   └── 1-la-hac.md
+        └── 3-literatura/
+            ├── 1-el-noucentisme.md
+            └── esquema-noucentisme.pdf  ← els fitxers que enllacis es copien sols a materials/
+```
+
+- El **número** del davant decideix l'ordre i no surt al web.
+- Noms d'apartat que coneix (amb el títol que posa): `tipus-de-text`, `gramatica`, `llengues` («Les llengües i els seus parlants»), `ortografia`, `lexic`, `literatura`, `lectura`, `comunicacio-oral`, `projecte` («Projecte final»). Per a qualsevol altre, crea dins la carpeta un fitxer `titol.txt` amb el nom tal com l'has de veure (amb accents).
+- El títol de la unitat, el codi (UP3) i l'avaluació surten de `js/configuracio.js`. Recorda posar-hi `publicada: true`.
+- Model per copiar: `plantilles/unitat-markdown/` (copia-la a `continguts/4-eso/up3/` i canvia'n el contingut).
+
+### 3.2 La feina de cada tema, pas a pas
+1. A Google Docs: **Fitxer → Baixa → Markdown (.md)**.
+2. Desa'l (o mou-lo) a la carpeta de l'apartat i posa-li nom: `1-subjecte-i-predicat.md`.
+3. A l'editor: **Ctrl+Maj+P → «Previsualitza el web»** i mira la unitat.
+4. Llegeix els **avisos (⚠)** del terminal i corregeix al `.md` el que calgui (vegeu 3.4).
+5. **Ctrl+Maj+B** per publicar.
+
+Els avisos (⚠) no impedeixen publicar; els errors (✗) sí.
+
+### 3.3 Què reconeix sol
+| Al document | Al web |
+|---|---|
+| Primera línia en negreta o amb `#` | Títol del tema (si és en MAJÚSCULES, el passa a minúscules) |
+| `Llibre: pàg. 45` just davall del títol | Etiqueta «Llibre, pàg. 45» |
+| Línies en negreta curtes o en majúscules, i títols amb `##` | Subtítols |
+| **PRACTICAM!**, **EXERCICIS**, **ACTIVITATS** | Obre un bloc **✎ Practicam** (es tanca al subtítol següent) |
+| **1. Enunciat en negreta** (dins o fora d'un Practicam) | Enunciat numerat. Si comença per un verb com *Completa, Subratlla, Quin…* obre un Practicam sol |
+| Línies `a) …`, `b) …` / `1) …` / `– …` | Llista d'oracions de l'exercici |
+| `___` o `\_\_` (dos guions baixos o més) | Buit per omplir |
+| Paràgraf amb tres buits o més dins un exercici | Text per completar (requadre) |
+| Requadre de Google Docs (taula d'una sola cel·la) | Caixa destacada |
+| Taules | Taules (al mòbil es tornen fitxes) |
+| Imatges enganxades al document | Es desen a `materials/` i surten al web |
+| Enllaç de YouTube o Vimeo sol en una línia | Vídeo (només es carrega en fer-hi clic) |
+| `[Nom](fitxa.pdf)` sol en una línia, o enllaç de Canva | Targeta de material |
+
+### 3.4 El que **no** pot fer sol (revisa sempre)
+- **Errors d'escriptura.** El convertidor copia el text tal com és: si al document diu *Véns* o *sines*, al web també. Per revisar-ho mentre escrius, instal·la a Code - OSS l'extensió de codi obert **LTeX+** (Extensions → cerca «ltex+»): subratlla els errors dels `.md` amb LanguageTool. El web ja està configurat perquè la faci servir en **català balear** (`.vscode/settings.json`). El primer cop es baixa el corrector, i després funciona sense connexió.
+- **Anàlisis alineades amb tabuladors.** Al web no queden alineades (surt l'avís «text alineat amb tabuladors»). Refes-les amb el bloc `::: analisi` (vegeu 3.5).
+- **Noms propis en títols en MAJÚSCULES.** «LA RENAIXENÇA» → «La Renaixença» ho sap fer, però no coneix tots els noms. L'avís llista els títols canviats: si n'hi ha cap de malament, escriu-lo bé al `.md`.
+- **Descripció de les imatges.** Les persones cegues senten la descripció en lloc de veure la imatge. Escriu-la entre els claudàtors: `![Esquema dels tipus d'oració coordinada](…)`. Si no hi és, surt un avís.
+- **Drets d'autor.** Tot el que posis a `continguts/` es publica (i el `.md` també queda visible a GitHub). **No hi posis lletres de cançons senceres ni fragments llargs de llibres d'autors vius**: deixa el títol i l'autor i un enllaç al vídeo o a la font, i que l'alumnat llegeixi el text al dossier en paper.
+- **Dades personals.** Revisa que no hi hagi el nom del centre, de companys ni d'alumnes.
+
+### 3.5 Si ho escrius tu directament
+```markdown
+# Títol del tema
+Llibre: pàg. 45
+
+Text normal amb **negreta** i *cursiva*.
+
+## Subtítol
+- Llista
+- de punts
+
+::: caixa Recorda
+Idea clau.
+:::
+
+::: atencio Alerta
+Error freqüent.
+:::
+
+::: text Títol del text (opcional)
+Un text llarg per llegir o completar amb buits: cas___.
+:::
+
+::: analisi
+L'Anna | SN / Subjecte || estudia grec. | SV / Predicat verbal
+:::
+
+| Columna A | Columna B |
+| --- | --- |
+| dada | dada |
+
+![Descripció de la imatge](foto.jpg "Peu de foto opcional")
+
+https://www.youtube.com/watch?v=XXXXXXXXXXX
+
+[Fitxa d'exercicis](fitxa.pdf) — 4 pàgines · per imprimir
+
+## Practicam
+
+**1. Enunciat de l'exercici.**
+
+a) Primera oració.
+b) Segona oració.
+```
+A l'anàlisi, `||` separa els trossos i `|` separa les paraules de l'etiqueta. Si una etiqueta comença amb `~`, aquell tros surt en gris.
+
+### 3.6 Unitats que ja estan fetes en HTML
+Les pàgines fetes a mà (com les UP1 i UP2 actuals) **no es toquen mai**: si a `continguts/` hi ha una carpeta per a una unitat que ja té pàgina HTML feta a mà, l'eina s'atura i t'avisa. Si vols passar-la a Markdown, esborra la pàgina HTML (l'antiga queda a l'historial de GitHub). Les pàgines generades porten a dalt el comentari «GENERAT AUTOMÀTICAMENT»: **no les editis**, perquè es tornen a fer cada vegada que publiques. Edita el `.md`.
+
+### 3.7 Com organitzar molts materials
+- **Una unitat cada vegada**, la que estàs fent a classe. Amb els documents ben fets a Google Docs, un tema són 5–10 minuts (exportar, previsualitzar, revisar avisos).
+- Si un document té molta maquetació (anàlisis amb tabuladors, taules per maquetar), val més passar-lo a PDF i enllaçar-lo com a material.
+- També me'ls pots passar a mi (Claude) per lots: els reviso a fons (ortografia, coherència, drets d'autor) i et retorno la carpeta de `continguts/` ja feta.
+
+---
+
+## 4. Publicar i actualitzar el web des de CachyOS
 
 Tot amb programari lliure: **Code - OSS** (la versió de codi obert de VS Code), **git** i **GitHub CLI** (`gh`).
 
-### 3.1 Instal·lació (una sola vegada)
+### 4.1 Instal·lació (una sola vegada)
 Obre un terminal i escriu:
 ```bash
 sudo pacman -S --needed git github-cli code python
 ```
 
-### 3.2 Iniciar sessió a GitHub (una sola vegada)
+### 4.2 Iniciar sessió a GitHub (una sola vegada)
 ```bash
 gh auth login
 ```
 Respon: **GitHub.com** → **HTTPS** → **Yes** (autenticar Git) → **Login with a web browser**. Copia el codi que surt, s'obrirà el navegador i l'enganxes. És l'única vegada que el necessitaràs.
 
-### 3.3 Crear l'organització (una sola vegada, al navegador)
+### 4.3 Crear l'organització (una sola vegada, al navegador)
 GitHub no permet crear organitzacions des del terminal. A github.com: **+ → New organization → Free**, amb un nom neutre com `ambenjoan`. Així l'adreça del web no mostra el teu nom d'usuari.
 
-### 3.4 Primera publicació (una sola vegada)
+### 4.4 Primera publicació (una sola vegada)
 Descomprimeix el ZIP i mou la carpeta on vulguis tenir el web, per exemple `~/ambenjoan`. Després:
 ```bash
 cd ~/ambenjoan
@@ -162,12 +298,12 @@ bash eines/primera-publicacio.sh ambenjoan
 ```
 L'script comprova el web, crea el repositori `ambenjoan/ambenjoan.github.io`, hi puja tots els fitxers i activa GitHub Pages. Els canvis es registren a nom d'«Amb en Joan», amb el correu privat que dona GitHub, no amb el teu correu real. En un parell de minuts el web és a `https://ambenjoan.github.io`.
 
-### 3.5 Feina de cada dia: tot des de l'editor
+### 4.5 Feina de cada dia: tot des de l'editor
 ```bash
 code ~/ambenjoan
 ```
 - Edites els fitxers a l'editor.
-- **Ctrl+Maj+B** → actualitza el cercador, comprova el web i el **publica**. Si troba un enllaç trencat o un error a la configuració, s'atura i no publica res.
+- **Ctrl+Maj+B** → genera les unitats en Markdown, actualitza el cercador i les dates, comprova el web i el **publica**. Si troba un enllaç trencat o un error a la configuració, s'atura i no publica res.
 - **Ctrl+Maj+P** → «Tasks: Run Task» → més opcions:
   - **Previsualitza el web**: obre el web a `http://localhost:8000` per veure els canvis abans de publicar-los.
   - **Comprova errors**: només fa la comprovació, sense publicar.
@@ -176,22 +312,24 @@ code ~/ambenjoan
 
 El panell **Control de codi font** de l'editor (la icona de les branques) mostra quins fitxers has canviat i tot l'historial. Si t'equivoques, pots tornar a qualsevol versió anterior.
 
-### 3.6 Alternativa sense terminal
+### 4.6 Alternativa sense terminal
 Si mai ho necessites, també pots pujar fitxers des de la web de GitHub: al repositori, **Add file → Upload files**.
 
 ### Domini propi (opcional)
 Si més endavant vols una adreça pròpia (per exemple, un domini **.cat**), la connectes a GitHub Pages des de **Settings → Pages → Custom domain**. El web continua sent gratuït; només pagues el domini.
 
-## 4. Abans de publicar, revisa
+## 5. Abans de publicar, revisa
 
 - [ ] Que les imatges que surten dins els PDF (fotos, il·lustracions) siguin teves, lliures o amb permís per publicar-les.
 - [ ] Que no hi hagi noms, fotos ni treballs d'alumnes sense autorització.
 - [ ] Que el material d'altres autors en citi la procedència.
+- [ ] Que no hi hagi lletres de cançons senceres ni fragments llargs de llibres amb drets d'autor (tampoc als `.md` de `continguts/`).
+- [ ] Que les unitats en Markdown no donin avisos (⚠) importants: imatges sense descripció, noms propis mal escrits, anàlisis desalineades.
 - [ ] Esborra els PDF d'exemple i els enllaços de Canva d'exemple.
 
 ---
 
-## 5. Si alguna cosa no funciona
+## 6. Si alguna cosa no funciona
 
 | Problema | Causa probable |
 |---|---|
@@ -199,4 +337,7 @@ Si més endavant vols una adreça pròpia (per exemple, un domini **.cat**), la 
 | Una UP no s'obre des de la llista | Té `publicada: false` o el `fitxer` no coincideix amb el nom real del fitxer. |
 | Els botons «anterior / següent» no surten | `data-unitat` del `<body>` no coincideix amb el nom del fitxer. |
 | Un PDF dona error 404 | El nom té espais, accents o majúscules diferents. A Internet, `Fitxa.pdf` i `fitxa.pdf` són fitxers diferents. |
+| L'eina diu «no puc generar … ja existeix i està fet a mà» | Hi ha una carpeta a `continguts/` per a una unitat que ja té pàgina HTML feta a mà. Vegeu 3.6. |
+| Un tema en Markdown surt tot dins un «Practicam» | Hi ha un enunciat numerat que no s'ha tancat: posa un subtítol (`## …`) on acaben els exercicis. |
+| Una línia del Markdown surt com a títol i no ho és | Les línies curtes en negreta es consideren títols. Treu-ne la negreta o afegeix-hi un punt final. |
 | La pàgina es veu sense colors | El camí cap a `estil.css` no és correcte (revisa els `../../`). |
