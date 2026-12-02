@@ -11,6 +11,8 @@ cd "$(dirname "$0")"
 # 1. Genera les unitats escrites en Markdown (continguts/), actualitza el cercador
 #    i les dates, i comprova errors (enllaços trencats, noms de fitxer…)
 atura() { echo; echo "✗ No s'ha publicat res. Corregeix els errors i torna-ho a provar."; exit 1; }
+# La lletra dels títols (Sora) es baixa sola el primer cop
+[ -s estils/lletres/sora-latin.woff2 ] || bash eines/baixa-lletres.sh
 if command -v python3 >/dev/null 2>&1; then
   python3 eines/construeix.py || atura
   python3 eines/indexa.py

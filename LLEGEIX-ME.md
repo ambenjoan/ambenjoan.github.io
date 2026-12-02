@@ -20,7 +20,8 @@ web/
 │   ├── dates.js            ← data d'actualització de cada pàgina (generat automàticament)
 │   └── web.js              ← funcionament (no cal tocar-lo)
 ├── estils/
-│   └── estil.css           ← colors i aspecte
+│   ├── estil.css           ← colors i aspecte («Quadern modern»)
+│   └── lletres/            ← lletres Inter (text) i Sora (títols), dins el mateix web
 ├── imatges/                ← imatges generals del web
 ├── continguts/             ← ★ unitats escrites en Markdown (vegeu l'apartat 3)
 │   └── 4-eso/up3/…         ← es converteixen soles en cursos/4-eso/up3.html
@@ -134,12 +135,15 @@ Els buits (`____`) surten com una ratlla per escriure-hi a sobre. No cal fer res
 Cada pàgina mostra quan es va actualitzar per darrera vegada, i a la pàgina de cada curs cada unitat porta la seva data i l'etiqueta **Novetat** durant 7 dies. La data surt sola de l'historial de GitHub en publicar (`eines/dates.py` → `js/dates.js`): una unitat també compta com a actualitzada quan hi canvies un material (`materials/up3-…`). No l'has de tocar mai.
 
 ### Canviar els colors i els temes
-El web té tres temes que l'alumnat pot triar amb els botons rodons de la capçalera: **verd** (per defecte), **vermell fosc** i **crema**. El navegador recorda el tema triat.
+L'estil del web és el **Quadern modern**: capçalera en una banda de color, títols amb la lletra **Sora**, text amb **Inter**, apartats de cada UP numerats i exercicis emmarcats amb el color principal. Té tres temes que l'alumnat pot triar amb els botons rodons de la capçalera: **verd fosc** (per defecte), **vermell fosc** i **clar**. El navegador recorda el tema triat.
 
-- Els colors de cada tema són a `estils/estil.css`: el verd a l'apartat 1 (`:root`) i els altres a l'apartat 1b (`:root[data-tema="vermell"]`, `:root[data-tema="crema"]`).
+- Cada tema té, a més dels colors del text i dels fons, tres colors propis: `--accent` (exercicis, enllaços, etiquetes), `--banda` (capçalera i portada) i `--marca` (el cursor `_` del nom i l'apartat del menú on som).
+- **Les lletres** són dins `estils/lletres/` i el web les serveix ell mateix: no hi ha cap connexió a Google Fonts. Inter ja hi és; **Sora** la baixa sola `publica.sh` el primer cop (`eines/baixa-lletres.sh`). Si no hi ha connexió, els títols surten en Inter i no es trenca res. Totes dues tenen llicència lliure OFL (fitxers `ofl-*.txt`).
+
+- Els colors de cada tema són a `estils/estil.css`: el verd a l'apartat 1 (`:root`) i els altres a l'apartat 1b (`:root[data-tema="vermell"]` i, per al tema clar, `:root[data-tema="crema"]`: el nom intern continua sent «crema» perquè els navegadors dels alumnes recordin el tema que ja havien triat).
 - **Per afegir un tema nou:** copia un bloc de l'apartat 1b, canvia-li el nom (`data-tema="blau"`) i els colors, afegeix-lo a la llista `TEMES` de `js/tema.js` i dona-li color al botó a l'apartat 3b de l'estil (`.tema-boto[data-tema-valor="blau"]`).
 - **Per canviar el tema per defecte:** posa'l el primer de la llista `TEMES` de `js/tema.js`.
-- Si canvies `--text` o `--accent`, comprova el contrast a <https://webaim.org/resources/contrastchecker/> (com a mínim 4,5:1 amb el fons).
+- Si canvies `--text`, `--accent`, `--banda` o `--marca`, comprova el contrast a <https://webaim.org/resources/contrastchecker/> (com a mínim 4,5:1 amb el fons).
 
 ### Afegir un joc
 Els jocs són a la carpeta `jocs/`, cadascun a la seva carpeta (`jocs/el-cau-ferrat-perdut/`, `jocs/el-glosari-perdut/`…). La pàgina «Jocs» i l'avís «Joc d'aquesta unitat» de cada UP es generen sols a partir de `js/jocs.js`.

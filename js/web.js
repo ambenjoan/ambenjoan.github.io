@@ -41,7 +41,6 @@
     lloc.innerHTML = `
       <div class="capcalera__interior">
         <a class="marca" href="${arrel}index.html">
-          <span class="marca__indicador" aria-hidden="true">&gt;</span>
           <span class="marca__text">${net(WEB.titol)}<span class="cursor" aria-hidden="true">_</span></span>
         </a>
         <div class="capcalera__accions">
@@ -144,13 +143,13 @@
             return c.actiu ? `
               <li class="fitxa">
                 <a class="fitxa__enllac" href="${arrel}cursos/${net(c.id)}/index.html">
-                  <span class="fitxa__etiqueta">curs actiu</span>
+                  <span class="fitxa__etiqueta">Curs actiu</span>
                   <span class="fitxa__titol">${net(c.nom)}</span>
                   <span class="fitxa__text">${n} ${n === 1 ? "unitat publicada" : "unitats publicades"}</span>
                 </a>
               </li>` : `
               <li class="fitxa fitxa--inactiva">
-                <span class="fitxa__etiqueta">en preparació</span>
+                <span class="fitxa__etiqueta">En preparació</span>
                 <span class="fitxa__titol">${net(c.nom)}</span>
               </li>`;
           }).join("")}
@@ -274,104 +273,6 @@
         a.insertAdjacentHTML("beforeend", '<span class="nomes-lector"> (s\'obre en una pestanya nova)</span>');
       }
     });
-  }
-
-  /* -------------------------------------- PLUJA DIGITAL ------------ */
-  function pluja() {
-    const tela = document.getElementById("pluja");
-    const boto = document.getElementById("pluja-boto");
-    if (!tela) return;
-
-    const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let aturada = reduit;
-    try { if (localStorage.getItem("pluja") === "aturada") aturada = true; } catch (e) {}
-
-    const ctx = tela.getContext("2d");
-    const lletres = "ABCDEFGHIJKLMNOPQRSTUVWXYZÀÈÉÍÏÒÓÚÜÇ·L'0123456789";
-    const mida = 16;
-    let columnes = [], amplada = 0, alcada = 0, id = null, darrer = 0;
-    let colors = {};
-    function llegeixColors() {
-      const e = getComputedStyle(document.documentElement);
-      colors = {
-        pluja: e.getPropertyValue("--pluja").trim() || "#1f9d4f",
-        llum: e.getPropertyValue("--pluja-llum").trim() || "#d9ffe6",
-        esvai: e.getPropertyValue("--pluja-esvai").trim() || "rgba(7,12,9,0.14)"
-      };
-    }
-    llegeixColors();
-
-    function ajusta() {
-      const r = tela.getBoundingClientRect();
-      amplada = tela.width = Math.floor(r.width);
-      alcada = tela.height = Math.floor(r.height);
-      columnes = Array.from({ length: Math.ceil(amplada / mida) }, () => Math.random() * -50);
-    }
-
-    function dibuixa(t) {
-      id = requestAnimationFrame(dibuixa);
-      if (t - darrer < 60) return;         // ~16 fotogrames per segon: suau i lleuger
-      darrer = t;
-      ctx.fillStyle = colors.esvai;
-      ctx.fillRect(0, 0, amplada, alcada);
-      ctx.font = `${mida}px ui-monospace, monospace`;
-      columnes.forEach((y, i) => {
-        const c = lletres[Math.floor(Math.random() * lletres.length)];
-        ctx.fillStyle = Math.random() > 0.97 ? colors.llum : colors.pluja;
-        ctx.fillText(c, i * mida, y * mida);
-        columnes[i] = (y * mida > alcada && Math.random() > 0.975) ? 0 : y + 1;
-      });
-    }
-
-    function estatic() {
-      // Fotograma fix per a qui no vol moviment
-      ctx.clearRect(0, 0, amplada, alcada);
-      ctx.font = `${mida}px ui-monospace, monospace`;
-      ctx.globalAlpha = 0.4;
-      ctx.fillStyle = colors.pluja;
-      for (let i = 0; i < columnes.length; i++) {
-        const llarg = Math.floor(Math.random() * (alcada / mida));
-        for (let j = 0; j < llarg; j++) {
-          ctx.fillText(lletres[Math.floor(Math.random() * lletres.length)], i * mida, j * mida);
-        }
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    function actualitzaBoto() {
-      if (!boto) return;
-      boto.textContent = aturada ? "▶ Activa l'animació" : "❚❚ Atura l'animació";
-      boto.setAttribute("aria-pressed", String(aturada));
-    }
-
-    function engega() {
-      cancelAnimationFrame(id);
-      if (aturada) estatic(); else id = requestAnimationFrame(dibuixa);
-      actualitzaBoto();
-    }
-
-    ajusta(); engega();
-    let temps;
-    window.addEventListener("resize", () => {
-      clearTimeout(temps);
-      temps = setTimeout(() => { ajusta(); engega(); }, 200);
-    });
-    document.addEventListener("canvitema", () => {
-      llegeixColors();
-      ctx.clearRect(0, 0, amplada, alcada);
-      engega();
-    });
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) cancelAnimationFrame(id); else engega();
-    });
-    if (boto) {
-      boto.hidden = false;
-      boto.addEventListener("click", () => {
-        aturada = !aturada;
-        try { localStorage.setItem("pluja", aturada ? "aturada" : "activa"); } catch (e) {}
-        engega();
-      });
-    }
   }
 
   /* ------------------------------------- SALT A UN APARTAT ------- */
@@ -885,21 +786,21 @@
       document.getElementById("fitxa-impressio")?.remove();
       const fitxa = document.createElement("div");
       fitxa.id = "fitxa-impressio";
-      fitxa.className = "fitxa" + (opcions.espai ? " fitxa--espai" : "");
+      fitxa.className = "full" + (opcions.espai ? " full--espai" : "");
       const unic = gs.length === 1;
       fitxa.innerHTML = `
-        <div class="fitxa__cap">
-          <p class="fitxa__materia">${net(materia)}</p>
-          <p class="fitxa__titol">${net(titolPagina)}${unic && gs[0].titol ? " — " + net(gs[0].titol) : ""}</p>
-          ${opcions.cap ? `<div class="fitxa__dades">
-            <span class="fitxa__camp fitxa__camp--nom">Nom i llinatges:</span>
-            <span class="fitxa__camp">Grup:</span>
-            <span class="fitxa__camp">Data:</span></div>` : ""}
+        <div class="full__cap">
+          <p class="full__materia">${net(materia)}</p>
+          <p class="full__titol">${net(titolPagina)}${unic && gs[0].titol ? " — " + net(gs[0].titol) : ""}</p>
+          ${opcions.cap ? `<div class="full__dades">
+            <span class="full__camp full__camp--nom">Nom i llinatges:</span>
+            <span class="full__camp">Grup:</span>
+            <span class="full__camp">Data:</span></div>` : ""}
         </div>`;
       gs.forEach(g => {
         const sec = document.createElement("section");
-        sec.className = "fitxa__grup";
-        if (!unic && g.titol) sec.insertAdjacentHTML("beforeend", `<h2 class="fitxa__tema">${net(g.titol)}</h2>`);
+        sec.className = "full__grup";
+        if (!unic && g.titol) sec.insertAdjacentHTML("beforeend", `<h2 class="full__tema">${net(g.titol)}</h2>`);
         g.blocs.forEach(b => {
           const c = b.cloneNode(true);
           c.removeAttribute("id");
@@ -909,7 +810,7 @@
         });
         fitxa.appendChild(sec);
       });
-      fitxa.insertAdjacentHTML("beforeend", `<p class="fitxa__peu">${net(location.host + location.pathname)}</p>`);
+      fitxa.insertAdjacentHTML("beforeend", `<p class="full__peu">${net(location.host + location.pathname)}</p>`);
       document.body.appendChild(fitxa);
       document.documentElement.classList.add("imprimint-fitxa");
       const neteja = () => {
@@ -969,6 +870,10 @@
   }
 
   /* ---------------------------------------------- INICI ------------ */
+  // Curs escolar de la portada (surt de js/configuracio.js)
+  document.querySelectorAll("[data-curs-escolar]").forEach(e => {
+    if (WEB.cursEscolar) e.textContent = "Curs " + WEB.cursEscolar;
+  });
   capcalera();
   peu();
   llistaCursos();
@@ -983,5 +888,4 @@
   cercador();
   videos();
   enllacosExterns();
-  pluja();
 })();

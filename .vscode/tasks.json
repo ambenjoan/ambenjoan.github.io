@@ -27,7 +27,7 @@
     {
       "label": "Previsualitza el web",
       "type": "shell",
-      "command": "python3 eines/construeix.py ; python3 eines/indexa.py ; python3 eines/dates.py ; (sleep 1 && xdg-open http://localhost:8000) & python3 -m http.server 8000",
+      "command": "bash eines/baixa-lletres.sh ; python3 eines/construeix.py ; python3 eines/indexa.py ; python3 eines/dates.py ; (sleep 1 && xdg-open http://localhost:8000) & python3 -m http.server 8000",
       "isBackground": true,
       "presentation": { "reveal": "always", "panel": "dedicated" },
       "problemMatcher": []

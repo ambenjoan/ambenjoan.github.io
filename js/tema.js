@@ -4,9 +4,10 @@
    pàgina no faci un parpelleig de colors en obrir-se.
    ===================================================================== */
 window.TEMES = [
-  { id: "verd",    nom: "Verd",          color: "#070c09" },
-  { id: "vermell", nom: "Vermell fosc",  color: "#0d0707" },
-  { id: "crema",   nom: "Crema",         color: "#f5efe2" },
+  // color = color de la barra del navegador al mòbil (el de la capçalera)
+  { id: "verd",    nom: "Verd fosc",     color: "#173d2d" },
+  { id: "vermell", nom: "Vermell fosc",  color: "#4a161c" },
+  { id: "crema",   nom: "Clar",          color: "#1f4d3a" },
 ];
 
 window.aplicaTema = function (id, desa) {

@@ -746,7 +746,7 @@ def construeix_unitat(carpeta: Path, curs: str, config: dict):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(codi)}. {esc(u["titol"])} · {esc(dades_curs["nom"])} · Amb en Joan</title>
   <meta name="description" content="{esc(codi)} de {esc(dades_curs["nom"])}: {esc(descripcio_meta)}">
-  <meta name="theme-color" content="#070c09">
+  <meta name="theme-color" content="#173d2d">
   <link rel="icon" href="../../imatges/icona.svg" type="image/svg+xml">
   <script src="../../js/tema.js"></script>
   <link rel="stylesheet" href="../../estils/estil.css">
