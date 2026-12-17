@@ -4,12 +4,12 @@ window.DATES = {
  "avis-legal.html": "2026-12-02",
  "cursos/1-eso/index.html": "2026-12-02",
  "cursos/1-eso/up1.html": "2026-12-02",
- "cursos/1-eso/up2.html": "2026-12-02",
+ "cursos/1-eso/up2.html": "2026-12-17",
  "cursos/4-eso/index.html": "2026-12-02",
  "cursos/4-eso/up1.html": "2026-12-02",
  "cursos/4-eso/up2.html": "2026-12-02",
- "index.html": "2026-12-02",
- "jocs/index.html": "2026-12-02",
- "privacitat.html": "2026-12-02",
+ "index.html": "2026-12-17",
+ "jocs/index.html": "2026-12-17",
+ "privacitat.html": "2026-12-17",
  "recursos.html": "2026-12-02"
 };

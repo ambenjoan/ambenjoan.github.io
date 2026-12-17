@@ -71,6 +71,9 @@ if fj.exists():
             curs = j.get("curs", "")
             if not (ARREL / "cursos" / curs).exists():
                 avisos.append(f"js/jocs.js: el joc «{j['titol']}» diu que és del curs «{curs}», que no té carpeta")
+            for up in j.get("relacionades", []):
+                if not (ARREL / "cursos" / curs / up).exists():
+                    avisos.append(f"js/jocs.js: el joc «{j['titol']}» té com a relacionada «{up}», que no existeix a cursos/{curs}/")
     except (ValueError, KeyError) as e:
         errors.append(f"js/jocs.js no és JSON vàlid o li falta un camp: {e}")
 

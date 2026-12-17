@@ -150,8 +150,8 @@ Els jocs són a la carpeta `jocs/`, cadascun a la seva carpeta (`jocs/el-cau-fer
 
 1. Copia **només la carpeta `joc/`** del paquet dins `jocs/` i canvia-li el nom (sense espais ni accents): `jocs/la-tercera-part/`.
 2. Posa-hi una imatge de portada amb el nom `portada.jpg` (una captura de l'escena inicial, unes 960 × 540 px).
-3. A `js/jocs.js`, copia un bloc `{ … }` i canvia'n les dades. El camp `unitat` indica a quina UP surt l'avís del joc. Atenció: és JSON, així que tots els textos van entre cometes dobles i no hi pot haver cap coma després de l'últim bloc.
-4. Al fitxer `index.html` del joc, treu la línia de Google Fonts (`fonts.googleapis.com`) i afegeix l'enllaç de tornada, igual que als dos jocs que ja hi ha. Si no ho fas, el joc també funciona, però carregarà lletres de Google.
+3. A `js/jocs.js`, copia un bloc `{ … }` i canvia'n les dades. El camp `unitat` indica a quina UP surt l'avís «Joc d'aquesta unitat». Si el joc també serveix per repassar altres UP del mateix curs, afegeix-hi el camp opcional `"relacionades": ["up1.html"]`: a aquestes UP hi sortirà un avís més discret, «Per si vols practicar més» (és el cas de *Paraules cara a cara*, que és de la UP2 i també surt a la UP1). Atenció: és JSON, així que tots els textos van entre cometes dobles i no hi pot haver cap coma després de l'últim bloc.
+4. Al fitxer `index.html` del joc, treu la línia de Google Fonts (`fonts.googleapis.com`) i afegeix l'enllaç de tornada, igual que als jocs que ja hi ha. Si no ho fas, el joc també funciona, però carregarà lletres de Google. Si el joc necessita una lletra concreta, desa-la dins la seva carpeta, com la Atkinson Hyperlegible Next de `jocs/paraules-cara-a-cara/lletres/`.
 5. **No pugis mai** la carpeta `documentacio/`: hi ha el solucionari del professorat.
 
 L'eina de comprovació (Ctrl+Maj+B) avisa si a `js/jocs.js` hi ha un error o si falta l'`index.html` o la `portada.jpg` d'algun joc.

@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paraules cara a cara per a l'aula</title>
+<meta name="description" content="Paraules cara a cara: joc per repassar el substantiu i l'adjectiu (1r d'ESO). Teoria, prova d'accés i tres fases de cartes contrarellotge.">
+<meta name="theme-color" content="#F5F1E6">
+<link rel="icon" href="../../imatges/icona.svg" type="image/svg+xml">
+<!-- La lletra Atkinson Hyperlegible Next (llicència OFL, lletres/ofl-atkinson-hyperlegible-next.txt)
+     és dins la carpeta del joc: no es connecta a cap servidor de lletres extern. -->
+<style>
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:200 800;font-display:swap;src:url("lletres/atkinson-next-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:200 800;font-display:swap;src:url("lletres/atkinson-next-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:light;--bg:#F5F1E6;--card:#FFFDF7;--soft:#ECE6D6;--ink:#1C1F26;--mut:#3D4250;--rule:#6B6658;--n:#0B4A8F;--a:#853800;--af:#F29F05;--acc:#FFC928}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html.zoom body{zoom:1.2}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,Arial,sans-serif;letter-spacing:.02em;word-spacing:.08em;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3,.f{font-family:inherit;font-weight:800;line-height:1.15;margin:0 0 .45em;letter-spacing:.01em}
+h1{font-size:clamp(34px,5.5vw,52px)}h2{font-size:clamp(27px,3.8vw,36px)}h3{font-size:22px}
+button{font:inherit;font-weight:800;cursor:pointer;border-radius:14px;min-height:48px;padding:10px 22px;border:3px solid var(--ink);letter-spacing:.02em}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 9px var(--acc)}
+button:disabled{opacity:.55;cursor:not-allowed;border-style:dashed}
+.btn{background:var(--ink);color:var(--bg)}.btn2{background:var(--card);color:var(--ink)}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin-inline:auto}
+.screen[hidden],[hidden]{display:none!important}
+b.n,.n{color:var(--n)}b.a,.a{color:var(--a)}
+.pill{display:inline-flex;align-items:center;gap:.35em;border-radius:99px;padding:.05em .6em .08em;font-weight:800;border:3px solid var(--ink);line-height:1.2;vertical-align:baseline}
+.pill.n{background:var(--n);color:#fff}.pill.a{background:var(--af);color:var(--ink)}
+.pill::before{content:"";width:.6em;height:.6em;flex:none;background:currentColor}
+.pill.a::before{border-radius:50%}
+.zb{background:var(--card);color:var(--ink);font-size:16px;min-height:44px;padding:6px 14px}
+.tornar{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px;color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:5px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. ENTRADA ============ -->
+<style>
+#s-login{min-height:100%;display:grid;align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero p{font-size:20px;max-width:34em}
+#f-login{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+#f-login label{flex-basis:100%;font-weight:800}
+#in-name{flex:1 1 240px;font:inherit;font-size:20px;padding:12px 16px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink);min-height:56px}
+#f-login .btn{font-size:20px;min-height:56px;padding-inline:30px}
+#login-err{flex-basis:100%;color:var(--a);font-weight:800;margin:0;min-height:1.6em}
+.pic{position:relative;height:clamp(260px,34vw,380px)}
+.pc{position:absolute;width:50%;aspect-ratio:5/7;background:var(--card);color:var(--ink);border:6px solid var(--ink);border-radius:22px;box-shadow:0 14px 0 var(--soft);display:grid;place-items:center;text-align:center;padding:12px}
+.pc .f{font-size:clamp(76px,10vw,124px);margin:0;line-height:1}
+.pc small{display:block;font-size:19px;font-weight:800;margin-top:10px;letter-spacing:.03em}
+.pc:nth-child(1){left:4%;top:6%;transform:rotate(-8deg)}
+.pc:nth-child(2){right:4%;top:0;transform:rotate(7deg);background:var(--acc)}
+.pic .tip{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:800;border-radius:99px;padding:8px 20px;white-space:nowrap;font-size:18px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.pic{height:250px;max-width:420px;width:100%;margin-inline:auto}}
+</style>
+<section class="screen band" id="s-login">
+ <div class="wrap hero">
+  <div>
+   <a class="tornar" href="../index.html">← Tots els jocs</a>
+   <h1>Paraules cara a cara</h1>
+   <p>Dues paraules s'enfronten cara a cara i tu tens molt poc temps per decidir. Cada nivell posa a prova una part de la gramàtica: llegeix la teoria, supera la prova d'accés i guanya la partida contra el rellotge.</p>
+   <form id="f-login" autocomplete="off">
+    <label for="in-name">Escriu el teu nom o el teu codi d'alumne</label>
+    <input id="in-name" name="jugador" maxlength="30" placeholder="Per exemple: Laia P. o 1B-14">
+    <button class="btn" type="submit">Entra</button>
+    <p id="login-err" role="alert"></p>
+    <button type="button" class="zb">Lletra més gran</button>
+   </form>
+  </div>
+  <div class="pic" aria-hidden="true">
+   <div class="pc"><p class="f">?<small>paraula</small></p></div>
+   <div class="pc"><p class="f">?<small>paraula</small></p></div>
+   <span class="tip">Cara a cara</span>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 2. NIVELLS ============ -->
+<style>
+.chaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:24px}
+.chap{background:var(--soft);border:3px dashed var(--rule);border-radius:20px;padding:20px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.chap .k{font-weight:800;color:var(--mut);font-size:16px}
+.chap h3{margin:0}
+.chap.on{background:var(--card);border:6px solid var(--n);grid-column:span 2}
+.chap.on h3{color:var(--n);font-size:26px}
+.chap .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.chap .rec{font-weight:800}
+.chap.off h3{color:var(--mut)}
+@media(max-width:600px){.chap.on{grid-column:auto}}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.link{background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:5px;padding:8px 4px;font-weight:800}
+</style>
+<section class="screen band" id="s-chap" hidden>
+ <div class="wrap">
+  <div class="top"><h2 id="hello">Hola!</h2><div class="tools"><button type="button" class="zb">Lletra més gran</button><button class="link" id="b-out">Canvia de jugador</button><a class="tornar" href="../index.html">← Tots els jocs</a></div></div>
+  <p>Tria un nivell. Cada nivell treballa unes categories gramaticals diferents.</p>
+  <div class="chaps" id="chap-list"></div>
+ </div>
+</section>
+
+<!-- ============ 3. TEORIA ============ -->
+<style>
+#s-theory{padding:0}
+.th-head{background:var(--soft);border-bottom:3px solid var(--ink)}
+.th-head p{max-width:42em;margin:0}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);background:var(--bg);border-bottom:3px solid var(--ink)}
+.toc a{flex:none;color:var(--ink);font-weight:800;text-decoration:none;border-radius:99px;padding:8px 16px;background:var(--card);border:3px solid var(--ink);font-size:17px}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:5}}
+.th{max-width:1100px;margin-inline:auto}
+.th section{padding-block:30px;border-bottom:3px solid var(--rule)}
+.th section:last-child{border:0}
+.th h2 .pill{font-size:.5em;display:flex;width:max-content;margin-bottom:10px}
+.th p,.th li{max-width:62ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:14px}
+.box{background:var(--card);border-radius:18px;padding:16px 18px;border:3px solid var(--rule)}
+.box h3{margin-bottom:.3em}
+.box p{margin:.4em 0}
+.warn{background:#FFF1B8;border:4px solid var(--ink)}
+.warn h3::before{content:"Compte! "}
+.rules{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
+.rules li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px;background:var(--card);border:3px solid var(--rule);border-radius:12px;padding:12px 14px}
+.rules li span:first-child{font-weight:800}
+@media(max-width:600px){.rules li{grid-template-columns:minmax(0,1fr)}}
+.ex{font-weight:800}
+.forms{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.forms span{background:var(--bg);border:2px solid var(--ink);border-radius:8px;padding:2px 12px;font-weight:800}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px}
+.pair div{background:var(--bg);border-radius:12px;padding:10px 12px;border:2px solid var(--rule)}
+.pair b{display:block}
+@media(max-width:420px){.pair{grid-template-columns:minmax(0,1fr)}}
+.grade{display:grid;gap:8px;margin-top:10px}
+.grade div{display:grid;grid-template-columns:10em minmax(0,1fr);gap:10px;align-items:center}
+.grade b+b{background:var(--af);color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:6px 12px;display:block}
+@media(max-width:600px){.grade div{grid-template-columns:minmax(0,1fr)}}
+.accept{background:var(--card);border:5px solid var(--ink);border-radius:22px;padding:24px;margin-top:10px}
+.accept label{display:flex;gap:14px;align-items:center;font-weight:800;font-size:21px;cursor:pointer;min-height:48px}
+.accept input{width:32px;height:32px;accent-color:var(--ink);flex:none}
+.accept .btn{margin-top:14px;font-size:21px;padding-inline:30px;min-height:58px}
+.ptable{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:12px}
+.ptable div{background:var(--card);border:3px solid var(--rule);border-radius:16px;padding:14px}
+.ptable b.f{font-size:22px;display:block}
+.bars{display:grid;gap:8px;margin-top:12px;max-width:760px}
+.bars div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:12px;align-items:center}
+.bars span{font-weight:800}
+.bars em{font-style:normal;display:block;background:var(--n);color:#fff;font-weight:800;padding:6px 12px;border-radius:8px;border:2px solid var(--ink);white-space:nowrap}
+@media(max-width:600px){.bars div{grid-template-columns:minmax(0,1fr);gap:4px}}
+.legend2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+</style>
+<section class="screen" id="s-theory" hidden>
+ <div class="band th-head">
+  <div class="th">
+   <div class="top"><button class="link" id="b-th-back" style="padding-left:0">← Nivells</button><button type="button" class="zb">Lletra més gran</button></div>
+   <h1>Nivell 1: substantius i adjectius</h1>
+   <p>Llegeix-ho amb atenció. Després hauràs de respondre 6 preguntes i en necessitaràs 4 de bones per entrar al joc. Les preguntes busquen els detalls d'aquesta pàgina!</p>
+  </div>
+ </div>
+ <nav class="toc" aria-label="Apartats">
+  <a href="#t-sub">El substantiu</a><a href="#t-gen">Gènere del substantiu</a><a href="#t-nom">Nombre del substantiu</a><a href="#t-tip">Tipus de substantius</a><a href="#t-adj">L'adjectiu</a><a href="#t-flex">Gènere i nombre de l'adjectiu</a><a href="#t-tadj">Tipus d'adjectius</a><a href="#t-compte">Doble categoria</a><a href="#t-joc">Com es juga</a>
+ </nav>
+ <div class="band" style="padding-top:0">
+ <div class="th">
+
+  <section id="t-sub">
+   <h2><span class="pill n">Substantius</span>Què és un substantiu?</h2>
+   <p>El <b class="n">substantiu</b> (o nom) és la paraula que anomena persones, animals, coses, llocs, sentiments o idees: <span class="ex">mare, ovella, armari, Girona, coratge, idea</span>.</p>
+   <p><b>Truc per reconèixer-lo:</b> un substantiu pot anar darrere d'un article (<span class="ex">el, la, un, una</span>): <span class="ex">la finestra, el coratge, una idea</span>.</p>
+  </section>
+
+  <section id="t-gen">
+   <h2><span class="pill n">Substantius</span>El gènere: masculí o femení</h2>
+   <p>Tots els substantius tenen gènere. La majoria de noms de coses tenen un <b>gènere fix</b>, que no canvia: <span class="ex">l'armari</span> (masculí), <span class="ex">la finestra</span> (femení). En canvi, molts noms de persones i animals tenen <b>dues formes</b>.</p>
+   <h3 style="margin-top:16px">Com es forma el femení</h3>
+   <ul class="rules">
+    <li><span>Afegim -a</span><span>nen → nena · gat → gata</span></li>
+    <li><span>Canviem -e o -o per -a</span><span>alumne → alumna · mestre → mestra · monjo → monja</span></li>
+    <li><span>Canvia la consonant final</span><span>llop → lloba · amic → amiga · nebot → neboda</span></li>
+    <li><span>Acaben en vocal tònica: afegim -na</span><span>cosí → cosina · català → catalana</span></li>
+    <li><span>Sufixos -essa, -iu, -ina</span><span>metge → metgessa · actor → actriu · gall → gallina</span></li>
+    <li><span>Paraula diferent</span><span>home → dona · pare → mare · marit → muller · cavall → euga</span></li>
+   </ul>
+   <div class="grid2">
+    <div class="box"><h3>Epicens</h3><p>Tenen <b>una sola forma i un sol article</b> per als dos sexes: <span class="ex">la tortuga, el rossinyol, la llúdriga</span>. Per precisar, hi afegim <b>mascle</b> o <b>femella</b>: <span class="ex">la tortuga mascle</span>.</p></div>
+    <div class="box"><h3>Una forma, dos articles</h3><p>La paraula no canvia, però sí el determinant: <span class="ex">el dentista / la dentista</span>, <span class="ex">el màrtir / la màrtir</span>, <span class="ex">l'artista</span>. No són epicens: l'article sí que canvia.</p></div>
+    <div class="box"><h3>Canvien de significat</h3><p>El gènere canvia el que vol dir la paraula: <span class="ex">el llum</span> (l'aparell) / <span class="ex">la llum</span> (la claror); <span class="ex">el clau</span> / <span class="ex">la clau</span>; <span class="ex">el fi</span> (finalitat) / <span class="ex">la fi</span> (final).</p></div>
+    <div class="box"><h3>Gènere ambigu</h3><p>Alguns admeten els dos gèneres amb el mateix significat: <span class="ex">el mar / la mar</span>.</p></div>
+    <div class="box warn" style="grid-column:1/-1"><h3>Diferent del castellà</h3><p>Són <b>femenins</b> en català: <span class="ex">la dent, la calor, la suor, les postres</span>.<br>Són <b>masculins</b> en català: <span class="ex">el senyal, el dubte, el costum, l'avantatge</span>.</p></div>
+   </div>
+  </section>
+
+  <section id="t-nom">
+   <h2><span class="pill n">Substantius</span>El nombre: singular o plural</h2>
+   <ul class="rules">
+    <li><span>Regla general: afegim -s</span><span>armari → armaris · ull → ulls · pare → pares</span></li>
+    <li><span>Acaben en -a: canviem -a per -es</span><span>cama → cames · finestra → finestres</span></li>
+    <li><span>Compte amb l'ortografia en canviar -a per -es</span><span>oca → oques · botiga → botigues · plaça → places · platja → platges · llengua → llengües</span></li>
+    <li><span>Molts aguts acabats en vocal: afegim -ns</span><span>camió → camions · botó → botons · camí → camins · oceà → oceans</span></li>
+    <li><span>Masculins acabats en -s, -ç, -x, -ix, -tx: afegim -os</span><span>lluç → lluços · peix → peixos · despatx → despatxos · pagès → pagesos</span></li>
+    <li><span>La -s es pot doblar (-ssos)</span><span>nas → nassos · os → ossos · interès → interessos</span></li>
+    <li><span>Acabats en -sc, -st, -xt: dues formes</span><span>bosc → boscos o boscs · text → textos o texts</span></li>
+    <li><span>Invariables: plans acabats en -s</span><span>el llapis / els llapis · el dilluns / els dilluns · el virus / els virus</span></li>
+    <li><span>Només en plural</span><span>les postres · les tisores · les ulleres · els diners</span></li>
+   </ul>
+   <p style="margin-top:12px">Fixa't que <span class="ex">pagès → pagesos</span> i <span class="ex">interès → interessos</span> perden l'accent en el plural, i que alguns aguts només afegeixen -s: <span class="ex">sofà → sofàs, cafè → cafès</span>.</p>
+  </section>
+
+  <section id="t-tip">
+   <h2><span class="pill n">Substantius</span>Tipus de substantius</h2>
+   <div class="grid2">
+    <div class="box"><h3>Comuns i propis</h3><div class="pair"><div><b>Comuns</b>Anomenen qualsevol element d'un grup: <span class="ex">ciutat, riu, noia</span></div><div><b>Propis</b>Anomenen un element únic i porten majúscula: <span class="ex">Girona, Ebre, Marta</span></div></div></div>
+    <div class="box"><h3>Concrets i abstractes</h3><div class="pair"><div><b>Concrets</b>Es perceben amb els sentits, també els que no es veuen: <span class="ex">armari, galeta, una olor, un soroll, el vent</span></div><div><b>Abstractes</b>Idees, sentiments i qualitats que no percebem amb els sentits: <span class="ex">coratge, idea, identitat, qualitat</span></div></div></div>
+    <div class="box"><h3>Individuals i col·lectius</h3><div class="pair"><div><b>Individuals</b>En singular anomenen un sol ésser o objecte: <span class="ex">ovella, jove, dent</span></div><div><b>Col·lectius</b>En singular anomenen un grup: <span class="ex">ramat, jovent, dentadura, quadrilla</span></div></div></div>
+    <div class="box"><h3>Comptables i no comptables</h3><div class="pair"><div><b>Comptables</b>Es poden comptar: <span class="ex">una galeta, tres galetes</span></div><div><b>No comptables</b>No es compten per unitats: <span class="ex">sal, arròs, aigua</span> («una mica d'arròs»)</div></div></div>
+   </div>
+  </section>
+
+  <section id="t-adj">
+   <h2><span class="pill a">Adjectius</span>Què és un adjectiu?</h2>
+   <p>L'<b class="a">adjectiu</b> acompanya el substantiu i n'expressa una qualitat o una característica: <span class="ex">una camisa <b class="a">blanca</b>, un camí <b class="a">estret</b></span>.</p>
+   <p>L'adjectiu <b>concorda</b> en gènere i nombre amb el substantiu: <span class="ex">el gat negre → les gates negres</span>.</p>
+   <p><b>Truc per reconèixer-lo:</b> la majoria d'adjectius admeten <b>molt</b> al davant: <span class="ex">molt estret, molt amable</span>. Els adjectius relacionals no l'admeten (ho veuràs més avall).</p>
+  </section>
+
+  <section id="t-flex">
+   <h2><span class="pill a">Adjectius</span>Gènere i nombre de l'adjectiu</h2>
+   <div class="grid2">
+    <div class="box"><h3>Quatre formes</h3><p>Canvien en gènere i en nombre (masculí, femení, singular i plural):</p>
+     <div class="forms"><span>petit</span><span>petita</span><span>petits</span><span>petites</span></div>
+     <div class="forms"><span>bonic</span><span>bonica</span><span>bonics</span><span>boniques</span></div>
+     <div class="forms"><span>boig</span><span>boja</span><span>bojos o boigs</span><span>boges</span></div></div>
+    <div class="box"><h3>Dues formes</h3><p>Mateixa forma per al masculí i el femení; només canvien en nombre:</p>
+     <div class="forms"><span>útil</span><span>útils</span></div>
+     <div class="forms"><span>feble</span><span>febles</span></div>
+     <div class="forms"><span>urgent</span><span>urgents</span></div>
+     <p>També: <span class="ex">jove, gran, fràgil, transparent</span>.</p></div>
+    <div class="box"><h3>Tres formes</h3><p>Una forma per al singular i dues per al plural (masculí -os, femení -es):</p>
+     <div class="forms"><span>feliç</span><span>feliços</span><span>felices</span></div>
+     <div class="forms"><span>veloç</span><span>veloços</span><span>veloces</span></div>
+     <p>També: <span class="ex">feroç, capaç</span>.</p></div>
+   </div>
+   <h3 style="margin-top:18px">Canvis en formar el femení i el plural</h3>
+   <ul class="rules">
+    <li><span>La s es dobla (ss)</span><span>gros → grossa → grossos · espès → espessa</span></li>
+    <li><span>L'accent desapareix</span><span>ambiciós → ambiciosa · deliciós → deliciosa</span></li>
+    <li><span>c → g, u → v</span><span>groc → groga · nou → nova · blau → blava</span></li>
+    <li><span>Vocal tònica final: -na</span><span>sa → sana · humà → humana</span></li>
+    <li><span>Plural femení: -ga → -gues, -ca → -ques, -ja → -ges</span><span>llarga → llargues · bonica → boniques · boja → boges</span></li>
+    <li><span>Masculins en -s, -ç, -x: plural en -os</span><span>gris → grisos · feliç → feliços · fix → fixos</span></li>
+    <li><span>Masculins en -sc, -st: dues formes</span><span>fresc → frescos o frescs · trist → tristos o trists</span></li>
+   </ul>
+  </section>
+
+  <section id="t-tadj">
+   <h2><span class="pill a">Adjectius</span>Tipus d'adjectius</h2>
+   <div class="grid2">
+    <div class="box"><h3>Qualificatius</h3><p>Expressen una qualitat: <span class="ex">bonic, estret, amable</span>. Admeten graus («molt bonic»). N'hi ha de dues menes:</p>
+     <div class="pair"><div><b>Especificatius</b>Van darrere el nom i el distingeixen dels altres: <span class="ex">vull la camisa blanca</span> (no la vermella).</div><div><b>Explicatius o epítets</b>Solen anar davant i remarquen una qualitat que el nom ja té: <span class="ex">la blanca neu</span>.</div></div></div>
+    <div class="box"><h3>Relacionals</h3><p>Relacionen el nom amb un àmbit (una ciència, un lloc, una activitat): <span class="ex">producte químic, jocs olímpics, parc zoològic, curs escolar</span>.</p><p>Van <b>sempre darrere</b> del nom i <b>no admeten graus</b>: no diem «un producte molt químic».</p></div>
+   </div>
+   <h3 style="margin-top:18px">Els graus de l'adjectiu qualificatiu</h3>
+   <div class="grade">
+    <div><b>Positiu</b><b>alt</b></div>
+    <div><b>Comparatiu</b><b>més alt que (superioritat) · tan alt com (igualtat) · menys alt que (inferioritat)</b></div>
+    <div><b>Superlatiu relatiu</b><b>el més alt de la classe</b></div>
+    <div><b>Superlatiu absolut</b><b>molt alt · altíssim</b></div>
+   </div>
+   <p style="margin-top:10px">Alguns tenen formes pròpies: <span class="ex">millor</span> (de «bo»), <span class="ex">pitjor</span> (de «dolent»), <span class="ex">òptim, pèssim</span> (superlatius).</p>
+  </section>
+
+  <section id="t-compte">
+   <h2>Paraules amb doble categoria</h2>
+   <div class="box warn"><h3>Un adjectiu pot fer de substantiu</h3>
+    <p>Si un adjectiu porta article, pot funcionar com a substantiu: <span class="ex">Tinc un mòbil <b class="a">vell</b></span> (adjectiu) però <span class="ex">El <b class="n">vell</b> seu al banc</span> (substantiu). Passa igual amb <span class="ex">els joves, el verd, el fred</span>.</p>
+    <p>I hi ha paraules diferents que s'escriuen igual: <span class="ex">un terra <b class="a">net</b></span> (adjectiu) i <span class="ex">el meu <b class="n">net</b></span> (substantiu: el fill del fill).</p>
+    <p><b>Al joc</b> hem tret les paraules que tenen totes dues categories de manera habitual. Pensa en la paraula sola: quina és la seva categoria principal?</p></div>
+  </section>
+
+  <section id="t-joc">
+   <h2>Com es juga</h2>
+   <p>Veuràs dues cartes: una és un substantiu i l'altra un adjectiu. A dalt et dirà què has de triar. Tens <b>4 segons</b> per decidir: la barra de temps té 4 trossos, un per cada segon. Pots fer clic a la carta o fer servir les tecles ← i →.</p>
+   <div class="legend2"><span class="pill n">substantiu</span><span>etiqueta blava amb un quadrat</span></div>
+   <div class="legend2"><span class="pill a">adjectiu</span><span>etiqueta taronja amb un cercle</span></div>
+   <div class="ptable">
+    <div><b class="f">Fase 1 · Escalfament</b>15 encerts · gairebé totes les paraules són habituals · error: +5 s</div>
+    <div><b class="f">Fase 2 · Mescla</b>20 encerts · meitat habituals, meitat poc habituals · error: +5 s</div>
+    <div><b class="f">Fase 3 · Experts</b>25 encerts · gairebé totes poc habituals · error: +10 s</div>
+   </div>
+   <p style="margin-top:14px">Si s'acaben els 4 segons, compta com a error. Cada encert dona punts segons la rapidesa:</p>
+   <div class="bars">
+    <div><span>Menys d'1 segon</span><em style="width:100%">100 punts</em></div>
+    <div><span>D'1 a 2 segons</span><em style="width:75%">75 punts</em></div>
+    <div><span>De 2 a 3 segons</span><em style="width:50%">50 punts</em></div>
+    <div><span>L'últim segon</span><em style="width:25%;min-width:max-content">25 punts</em></div>
+   </div>
+   <p style="margin-top:12px"><b>Bonus de temps:</b> cada fase té un temps de referència (2,5 s per encert necessari). Per cada segon que en baixis, guanyes 20 punts extra. El rellotge només corre mentre hi ha cartes a la taula, i les penalitzacions s'hi sumen.</p>
+  </section>
+
+  <div class="accept">
+   <label for="chk-read"><input type="checkbox" id="chk-read"> He llegit i he entès la teoria.</label>
+   <button class="btn" id="b-accept" disabled>Accepto el repte</button>
+  </div>
+ </div>
+ </div>
+</section>
+
+<!-- ============ 4. PROVA D'ACCÉS ============ -->
+<style>
+#s-quiz,#s-qres{min-height:100%}
+.qbox{max-width:780px;margin-inline:auto}
+.qtop{display:flex;justify-content:space-between;gap:10px;font-weight:800;flex-wrap:wrap}
+.prog{height:18px;border-radius:99px;background:var(--card);border:3px solid var(--ink);overflow:hidden;margin:10px 0 24px}
+.prog i{display:block;height:100%;background:var(--ink);width:0;transition:width .3s}
+.tag{font-size:17px}
+#q-text{margin:16px 0 20px;font-size:clamp(25px,3.6vw,33px)}
+#q-opts{display:grid;gap:12px}
+.opt{background:var(--card);color:var(--ink);text-align:left;font-size:20px;border:3px solid var(--ink);font-weight:700;padding:14px 18px;min-height:58px}
+.opt[aria-pressed=true]{background:var(--acc);border-width:6px;padding:11px 15px}
+.opt[aria-pressed=true]::before{content:"✓ "}
+#q-ok{margin-top:20px;font-size:20px;min-height:56px;padding-inline:30px}
+.rev{display:grid;gap:12px;margin:20px 0}
+.rev div{background:var(--card);border-radius:16px;padding:14px 16px;border:3px solid var(--ink);border-left-width:12px}
+.rev .x{border-style:dashed;border-left-style:solid;border-left-color:var(--a)}
+.rev p{margin:.25em 0}
+.rev .ans{font-weight:800}
+.big{font-size:clamp(22px,3vw,26px);min-height:62px;padding-inline:34px;border-radius:18px}
+</style>
+<section class="screen band" id="s-quiz" hidden>
+ <div class="qbox">
+  <div class="qtop"><span id="q-num">Pregunta 1 de 6</span><span>Necessites 4 encerts</span></div>
+  <div class="prog"><i id="q-bar"></i></div>
+  <span class="pill tag n" id="q-tag">Substantius</span>
+  <h2 id="q-text"></h2>
+  <div id="q-opts" role="group" aria-label="Respostes"></div>
+  <button class="btn" id="q-ok" disabled>Confirma</button>
+ </div>
+</section>
+<section class="screen band" id="s-qres" hidden>
+ <div class="qbox">
+  <h1 id="qr-title"></h1>
+  <p id="qr-text" style="font-size:21px"></p>
+  <div class="rev" id="qr-list"></div>
+  <button class="btn big" id="qr-go"></button>
+ </div>
+</section>
+
+<!-- ============ 5. JOC ============ -->
+<style>
+#s-game{min-height:100%;display:flex;flex-direction:column;padding-top:16px}
+.hud{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:10px 14px;align-items:stretch;max-width:1180px;width:100%;margin-inline:auto}
+.hud>div{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:6px 14px}
+.hud .lab{display:block;font-size:15px;font-weight:800;color:var(--mut)}
+.hud .val{font-size:28px;font-weight:800;line-height:1.15}
+.hud .prog{margin:6px 0 2px;height:16px}
+#h-left{font-size:16px;font-weight:800;color:var(--mut);margin-left:8px}
+#h-timebox{position:relative}
+#h-pen{position:absolute;right:10px;top:-14px;background:var(--af);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:0 10px;font-weight:800;font-size:20px;opacity:0;pointer-events:none}
+#h-pen.go{animation:pen 1.4s ease-out}
+@keyframes pen{0%,60%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-16px)}}
+.hud .ctl{display:flex;flex-direction:column;gap:6px;background:none;border:0;padding:0}
+#b-snd{font-size:16px;min-height:40px;padding:4px 12px}
+.hud .ctl .zb{min-height:40px;padding:4px 12px}
+@media(max-width:700px){.hud{grid-template-columns:repeat(3,minmax(0,1fr))}.hud .hits{grid-column:1/-1;order:9}.hud .ctl{grid-column:1/-1;order:10;flex-direction:row}.hud .val{font-size:22px}}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;max-width:1000px;width:100%;margin-inline:auto;padding-block:20px;position:relative;min-height:460px}
+#g-ask{font-size:clamp(32px,5vw,56px);font-weight:800;margin:0;text-align:center;min-height:1.3em}
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,3vw,36px);width:100%}
+.card{background:var(--card);color:var(--ink);border-radius:24px;aspect-ratio:4/5;max-height:360px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px;box-shadow:0 12px 0 #CFC7B2;border:6px solid var(--ink);transition:transform .12s;letter-spacing:.01em}
+.card:not(:disabled):hover{transform:translateY(-4px)}
+.card .w{display:block;width:100%;text-align:center;font-weight:800;font-size:clamp(24px,9vw,84px);line-height:1.1;white-space:nowrap;overflow:hidden}
+.card .cat{font-size:20px;min-height:1.6em;display:flex;align-items:center}
+.card:disabled{opacity:1;cursor:default;border-style:solid}
+.card.in{animation:deal .22s ease-out}
+@keyframes deal{from{transform:translateY(18px) scale(.95);opacity:.3}to{transform:none;opacity:1}}
+.card.right{box-shadow:0 0 0 8px var(--acc),0 12px 0 8px #CFC7B2}
+.card.right::after{content:"✓ Correcta";background:var(--acc);border:2px solid var(--ink);border-radius:99px;padding:2px 12px;font-size:17px;font-weight:800}
+.card.wrong{border-style:dashed;animation:shake .35s}
+.card.wrong::after{content:"✗ La teva tria";background:var(--card);border:2px dashed var(--ink);border-radius:99px;padding:2px 12px;font-size:17px;font-weight:800}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.cards.hide .card{visibility:hidden}
+.segs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.segs i{display:block;height:24px;border:3px solid var(--ink);border-radius:8px;background:var(--card);overflow:hidden}
+.segs b{display:block;height:100%;width:100%;background:var(--ink)}
+#g-fb{min-height:1.6em;font-weight:800;font-size:23px;text-align:center;margin:0}
+#g-fb.ko{color:var(--a)}
+.hint{font-size:16px;color:var(--mut);margin:0;text-align:center}
+.ov{position:absolute;inset:0;display:grid;place-items:start center;align-content:center;padding:8px;z-index:4;overflow-y:auto}
+.ovc{background:var(--card);color:var(--ink);border:5px solid var(--ink);border-radius:26px;padding:clamp(20px,4vw,34px);max-width:600px;width:100%;box-shadow:0 14px 0 #CFC7B2;text-align:center}
+.ovc .phk{font-weight:800;color:var(--mut);margin:0}
+.ovc h2{font-size:clamp(34px,5vw,46px);margin:.1em 0 .2em}
+.ovc ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:8px;text-align:left}
+.ovc li{background:var(--soft);border-radius:12px;padding:8px 14px}
+.ovc .done{font-size:25px;font-weight:800;margin:0}
+.ovc .mini{font-weight:700;color:var(--mut);margin:4px 0 16px;padding-bottom:14px;border-bottom:3px solid var(--rule)}
+#b-go,#b-resume{font-size:clamp(26px,4vw,34px);min-height:78px;width:100%;border-radius:20px}
+</style>
+<section class="screen band" id="s-game" hidden>
+ <div class="hud">
+  <div><span class="lab">Jugador</span><span class="val" id="h-name" style="font-size:21px"></span></div>
+  <div class="hits"><span class="lab" id="h-phase">Fase 1 de 3</span><span class="val" id="h-hits">0 de 15</span><span id="h-left"></span><div class="prog"><i id="h-prog"></i></div></div>
+  <div id="h-timebox"><span class="lab">Temps</span><span class="val" id="h-time">0:00,0</span><span id="h-pen"></span></div>
+  <div><span class="lab">Punts</span><span class="val" id="h-pts">0</span></div>
+  <div class="ctl"><button id="b-snd" class="btn2" aria-pressed="true">So: sí</button><button type="button" class="zb">Lletra més gran</button></div>
+ </div>
+ <div class="stage">
+  <p id="g-ask" aria-live="polite"></p>
+  <div class="cards hide" id="cards">
+   <button class="card" id="c0"><span class="w"></span><span class="cat"></span></button>
+   <button class="card" id="c1"><span class="w"></span><span class="cat"></span></button>
+  </div>
+  <div class="segs" id="segs" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  <p id="g-fb" aria-live="polite"></p>
+  <p class="hint">Clic o toc a la carta · Tecles ← i →</p>
+  <div class="ov" id="ov"><div class="ovc" id="ovc"></div></div>
+ </div>
+</section>
+
+<!-- ============ 6. RESUM FINAL ============ -->
+<style>
+#s-res{padding:0}
+.rhead{background:var(--soft);border-bottom:3px solid var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:18px}
+.stats div{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:12px 16px}
+.stats span{display:block;font-weight:800;color:var(--mut);font-size:16px}
+.stats b{font-size:clamp(30px,4.4vw,42px);font-weight:800;line-height:1.15}
+.stats .main{background:var(--acc)}.stats .main span{color:var(--ink)}
+.rbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.res{max-width:1100px;margin-inline:auto}
+table{border-collapse:collapse;width:100%;margin-top:10px}
+th,td{text-align:left;padding:9px 10px;border-bottom:2px solid var(--rule)}
+th{font-size:16px;color:var(--mut)}
+.scroll{overflow-x:auto}
+.wl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:12px}
+.wl .box h3{margin-bottom:8px}
+.wl h4{margin:12px 0 6px;font-size:17px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border-radius:8px;padding:3px 10px;font-weight:700;background:var(--bg);border:2px solid var(--rule)}
+.chips .x{border:3px dashed var(--ink);background:#FFF1B8}
+.chips .x::before{content:"✗ "}
+.legend{color:var(--mut);font-size:17px}
+details{margin-top:12px;background:var(--card);border:3px solid var(--rule);border-radius:16px;padding:10px 14px}
+summary{font-weight:800;cursor:pointer;min-height:36px}
+td.okc,td.koc{font-weight:800}td.koc{color:var(--a)}
+#copybox{width:100%;min-height:170px;margin-top:12px;font:16px/1.5 inherit;font-family:inherit;border-radius:12px;padding:10px;border:3px solid var(--ink);background:var(--card);color:var(--ink)}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<section class="screen" id="s-res" hidden>
+ <div class="band rhead">
+  <div class="res">
+   <h1 id="r-title">Repte completat!</h1>
+   <p id="r-sub" style="margin:0"></p>
+   <div class="stats" id="r-stats"></div>
+   <div class="rbtns">
+    <button class="btn" id="r-again">Torna a jugar</button>
+    <button class="btn2" id="r-copy">Copia el resum</button>
+    <button class="btn2" id="r-chap">Nivells</button>
+   </div>
+   <p id="r-copymsg" role="status" style="margin:10px 0 0;font-weight:800"></p>
+   <textarea id="copybox" readonly hidden aria-label="Resum per copiar"></textarea>
+  </div>
+ </div>
+ <div class="band">
+  <div class="res">
+   <h2>Fase per fase</h2>
+   <table class="stack" id="r-table"><thead><tr><th>Fase</th><th>Encerts</th><th>Errades</th><th>Temps de joc</th><th>Temps sumat</th><th>Temps total</th><th>Punts paraules</th><th>Bonus temps</th></tr></thead><tbody></tbody></table>
+   <h2 style="margin-top:32px">Paraules que han aparegut</h2>
+   <p class="legend">Les paraules amb ✗ i vora discontínua eren en una parella en què t'has equivocat. Repassa-les!</p>
+   <div class="wl" id="r-words"></div>
+   <h2 style="margin-top:32px">Totes les jugades</h2>
+   <div id="r-rounds"></div>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+/* =====================================================================
+   BANC DE PARAULES (editable)
+   H = vocabulari habitual · R = vocabulari menys habitual
+   n = substantius · a = adjectius
+   S'han retirat de la llista original les paraules que funcionen
+   habitualment com a substantiu i com a adjectiu (vegeu EXCLOSES).
+   ===================================================================== */
+const sp=s=>s.trim().split(/\s+/);
+const W={
+ H:{
+  n:sp(`arma armari armilla bota botifarra botiga botó cama camí camió camisa camiseta camp cor coratge corbata corda cordill dent dentadura dentista denúncia escala escola escombra escriptori escut finca finestra galeria galeta gall gallina galta hora horitzó hormona hort idea identitat idioma joc joguina joia jornada jovent lluç lluita llum llumí lluna mar marbre mare marisc marit nació nadó naixement nas navalla oca oceà ocell oci octubre ovació ovella ovni paraigua paraula pare parella paret quadern quadre qualitat quantitat quaresma rosari rosella rossinyol rostre sal sala salari salsa salsitxa torre torrent torró tortuga úlcera ull ullada ungla unitat univers universitat venda vent ventall ventilador ventre xàfec xai xampú xarop xarxa zodíac zombi zona zoo`),
+  a:sp(`abandonat absent absurd abundant amable amagat amarg ambiciós bonic calb calent callat calorós creatiu cru cruel cruixent delicat deliciós dubtós dur espantós espavilat especial espès estrany estret estupend estúpid feble feixuc feliç feroç fràgil freqüent gran greu gros honest honrat horrible humil humit inquiet inquietant juganer just literal lleuger llis lliure madur magre mandrós necessari nerviós obedient obert obscur obstinat olorós pelut perillós pesat petit pràctic preciós precís prim queixós quiet quotidià rabiós ràpid rar sa salat tràgic tranquil transparent trist últim únic urgent útil valent vàlid valuós vanitós veloç xafogós ximple xop`)
+ },
+ R:{
+  n:sp(`armadillo armadura armistici botafoc botxí botzina camaleó camarilla càmfora camussa corfa cormorà cornisa dengue densitat escaire escapulari escaramussa finesa finta galerna galimaties galop horda hortalissa ideari idil·li ídol joglar jonc jonquill llúdriga lluentor lluert marmita marmota maror màrtir nàiada narval naufragi ocarina ocàs ovari òvul ovulació paradoxa parany parapet partitura quadrícula quadrilla quàsar rostoll salamandra salconduit salmòdia torsimany tórtora torxa ultimàtum ultramar ultratge unça ungüent ventafocs xafarderia xaloc xarnera zoòleg zopilot zòster`),
+  a:sp(`abominable abrupte abstracte amatent ambigu ambivalent boirós bondadós boscós càlid calmós calumniós crapulós crèdul crepuscular delerós delirant dúctil durador espaiós esponjós esporàdic estèril estètic estival ferotge fèrtil fètid frívol frondós frugal gràcil grandiloqüent grotesc hòrrid hostil humorístic inqualificable inqüestionable joiós jovial lícit límpid llefiscós llegendari llegible macabre malenconiós malèvol nebulós nefast neguitós obsolet obtús olímpic oliós penós perenne prolix pròsper quimèric quixotesc rancuniós sadoll sanguinari tremend trèmul ufanós unànime vague vast verídic versàtil xaró xiroi zelós`)
+ }
+};
+/* Paraules retirades perquè tenen doble categoria habitual (no es fan servir al joc) */
+const EXCLOSES={
+ adjectius:'ample (l\'ample) · bo (un bo) · boig · borratxo · crític · festiu (un festiu) · fred (fa fred) · fresc (un fresc) · gras (el gras) · humà (els humans) · jove · juvenil (els juvenils) · liberal · lila · líquid · llarg (de llarg) · malalt · negre · net (el net) · químic · racista · salvatge · savi · vell · verd · vermell · xafarder · horitzontal (una horitzontal) · obès · ranci (un ranci) · zoològic (el zoològic)',
+ substantius:'dentífric (adj.) · horari (fus horari) · idiota (adj.) · rosa (color) · torrada (femení de torrat) · uniforme (adj.) · ullal (dent ullal) · denominador (adj.) · hortolà (adj.) · ocre (color) · rosada (femení de rosat) · rosegador (animal rosegador) · unicorn (adj.) · ventosa (femení de ventós) · ventríloc (adj.)'
+};
+
+/* ===================== CONFIGURACIÓ DEL JOC ===================== */
+const PH=[
+ {goal:15,pen:5,mix:[9,1],name:'Escalfament',txt:'Gairebé totes les paraules són d\'ús habitual.'},
+ {goal:20,pen:5,mix:[5,5],name:'Mescla',txt:'La meitat de les paraules són habituals i la meitat, poc habituals.'},
+ {goal:25,pen:10,mix:[1,9],name:'Experts',txt:'Gairebé totes les paraules són poc habituals. Cada error suma 10 segons!'}
+];
+const LIM=4000;      // temps per triar (ms), igual a totes les fases
+const REF=2.5;       // segons de referència per encert necessari (bonus)
+const BONUS=20;      // punts per segon per sota del temps de referència
+const TIERS=[[1000,100,'Llamp!'],[2000,75,'Ràpid!'],[3000,50,'Molt bé!'],[Infinity,25,'Just a temps!']];
+const PASS=4;        // encerts mínims a la prova d'accés
+
+/* ===================== PROVA D'ACCÉS (la 1a opció és la correcta) ===================== */
+const QN=[
+ {q:'Quin d\'aquests substantius és femení en català?',o:['dent','senyal','dubte','costum'],e:'Diem «la dent». En canvi, «el senyal», «el dubte» i «el costum» són masculins (en castellà és al revés).'},
+ {q:'Quin és el plural de «nas»?',o:['nassos','nasos','nas','nasses'],e:'Els masculins acabats en -s fan el plural en -os, i aquí la s es dobla: nas → nassos.'},
+ {q:'Quin és el plural de «peix»?',o:['peixos','peixs','peixes','peix'],e:'Els masculins acabats en -x o -ix afegeixen -os: peix → peixos.'},
+ {q:'Quin d\'aquests substantius és col·lectiu?',o:['jovent','ovella','idea','coratge'],e:'«Jovent», en singular, anomena un grup: el conjunt dels joves.'},
+ {q:'Quin d\'aquests substantius és abstracte?',o:['coratge','olor','soroll','vent'],e:'Una olor, un soroll o el vent es perceben amb els sentits: són concrets. El coratge no: és abstracte.'},
+ {q:'Què és un substantiu epicè?',o:['Té una sola forma i un sol article per als dos sexes, com «la tortuga».','Té una sola forma però canvia l\'article, com «el dentista / la dentista».','Té una paraula diferent per a cada sexe, com «pare / mare».','És igual en singular i en plural, com «el llapis / els llapis».'],e:'Els epicens no canvien ni la forma ni l\'article: la tortuga, el rossinyol. Per precisar diem «la tortuga mascle».'},
+ {q:'En quina parella el gènere canvia el significat de la paraula?',o:['el llum / la llum','el gat / la gata','el pare / la mare','el dentista / la dentista'],e:'«El llum» és l\'aparell; «la llum» és la claror. A les altres parelles només canvia el sexe.'},
+ {q:'Quin d\'aquests substantius és igual en singular i en plural?',o:['llapis','nas','gas','mes'],e:'«Llapis» és una paraula plana acabada en -s: el llapis / els llapis. Les altres fan nassos, gasos i mesos.'},
+ {q:'Quin és el femení d\'«actor»?',o:['actriu','actora','actriça','actoressa'],e:'Alguns noms formen el femení amb el sufix -iu: actor → actriu, emperador → emperadriu.'},
+ {q:'Quin d\'aquests substantius és no comptable?',o:['arròs','galeta','ovella','botó'],e:'L\'arròs no es compta per unitats: diem «una mica d\'arròs», no «tres arrossos».'}
+];
+const QA=[
+ {q:'Quantes formes té l\'adjectiu «feliç»?',o:['Tres: feliç, feliços, felices','Quatre: feliç, feliça, feliços, felices','Dues: feliç, feliços','Una: feliç'],e:'Una forma en singular per als dos gèneres i dues en plural: feliços (masculí) i felices (femení).'},
+ {q:'Quin és el femení de «gros»?',o:['grossa','grosa','grosta','gros'],e:'La s es dobla perquè soni com a «s» i no com a «z»: gros → grossa.'},
+ {q:'Quin és el femení plural de «boig»?',o:['boges','bojes','boiges','boigues'],e:'boig → boja → boges. Davant de e, la j es converteix en g.'},
+ {q:'Quin d\'aquests adjectius té la mateixa forma en masculí i en femení?',o:['útil','trist','petit','valent'],e:'Diem «un llibre útil» i «una eina útil». Els altres fan trista, petita i valenta.'},
+ {q:'A «la blanca neu», com és l\'adjectiu «blanca»?',o:['Explicatiu (epítet)','Especificatiu','Relacional','Comparatiu'],e:'Remarca una qualitat que la neu ja té i va davant del nom: és un epítet o adjectiu explicatiu.'},
+ {q:'En quin d\'aquests exemples l\'adjectiu és relacional?',o:['un producte químic','un pa dur','un dia preciós','un gos petit'],e:'«Químic» relaciona el nom amb una ciència i no admet graus: no diem «un producte molt químic».'},
+ {q:'Quina d\'aquestes formes és un superlatiu absolut?',o:['petitíssim','el més petit de la classe','més petit que tu','tan petit com tu'],e:'«Petitíssim» (o «molt petit») és superlatiu absolut. «El més petit de la classe» és superlatiu relatiu.'},
+ {q:'Quin és el plural masculí de «gris»?',o:['grisos','grises','gris','griss'],e:'Masculins acabats en -s: plural en -os. «Grises» és el plural femení.'},
+ {q:'Quin és el plural de «llarga»?',o:['llargues','llarges','llargas','llargs'],e:'Quan -ga passa a plural, hi posem u perquè soni igual: llarga → llargues.'},
+ {q:'En quina frase «vell» és un substantiu?',o:['El vell seu al banc de la plaça.','Tinc un mòbil vell.','Aquest abric és vell.','Visc en un barri vell.'],e:'Amb article («el vell») i sense acompanyar cap nom, l\'adjectiu fa de substantiu.'},
+ {q:'Quin és el femení d\'«ambiciós»?',o:['ambiciosa','ambiciósa','ambiciossa','ambiciós'],e:'En el femení l\'accent desapareix i la s no es dobla: ambiciós → ambiciosa.'}
+];
+
+/* ===================== UTILITATS ===================== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,k)=>shuffle([...a]).slice(0,k);
+const fmt=ms=>{const d=Math.max(0,Math.round(ms/100)),m=Math.floor(d/600),r=d-m*600,s=(Math.floor(r/10)+','+(r%10))+' s';return m?m+' min '+s:s};
+const fmtS=ms=>{const t=Math.max(0,Math.floor(ms/1000)),m=Math.floor(t/60),r=t-m*60;return m?m+' min '+r+' s':r+' s'};
+const num=n=>n.toLocaleString('ca-ES');
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let AC=null,snd=true;
+function beep(f,d,type,v){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.08,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+
+const S={name:'',passed:false};
+const snap=()=>window.claude?.hot?.snapshot?.(()=>({name:S.name,passed:S.passed}));
+function show(id){$$('.screen').forEach(s=>s.hidden=s.id!==id);window.scrollTo(0,0)}
+const bestKey=()=>'duel-c1-best-'+S.name.toLowerCase();
+
+/* ===================== ENTRADA I NIVELLS ===================== */
+const CH=[['Substantius i adjectius',1],['Determinants'],['Verbs'],['Adverbis'],['Preposicions'],['Conjuncions'],['Interjeccions']];
+$('#f-login').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=$('#in-name').value.trim().replace(/\s+/g,' ').slice(0,30);
+ if(!v){$('#login-err').textContent='Escriu el teu nom o codi per continuar.';return}
+ if(v!==S.name)S.passed=false;
+ S.name=v;store.set('duel-name',v);$('#login-err').textContent='';
+ chapters();snap();
+});
+function chapters(){
+ $('#hello').textContent='Hola, '+S.name+'!';
+ const best=+store.get(bestKey())||0;
+ $('#chap-list').innerHTML=CH.map((c,i)=>c[1]
+  ?`<div class="chap on"><span class="k">Nivell ${i+1}</span><h3 class="f">${c[0]}</h3><span>Teoria, prova d'accés i 3 fases de cartes.</span>${best?`<span class="rec">El teu rècord: ${num(best)} punts</span>`:''}<div class="row"><button class="btn" id="b-ch1">Entra al nivell</button></div></div>`
+  :`<div class="chap off"><span class="k">Nivell ${i+1}</span><h3 class="f">${c[0]}</h3><span>En construcció</span></div>`).join('');
+ $('#b-ch1').onclick=()=>{$('#chk-read').checked=false;$('#b-accept').disabled=true;show('s-theory')};
+ show('s-chap');
+}
+$('#b-out').onclick=()=>{S.name='';S.passed=false;$('#in-name').value='';snap();show('s-login');$('#in-name').focus()};
+$('#b-th-back').onclick=chapters;
+
+/* ===================== TEORIA I PROVA ===================== */
+$('#chk-read').addEventListener('change',e=>$('#b-accept').disabled=!e.target.checked);
+$('#b-accept').onclick=startQuiz;
+let Q=null;
+function startQuiz(){
+ const qs=shuffle([...pick(QN,3).map(q=>({...q,t:'n'})),...pick(QA,3).map(q=>({...q,t:'a'}))]);
+ Q={qs:qs.map(q=>({...q,opts:shuffle(q.o.map((t,i)=>({t,ok:i===0})))})),i:0,ans:[],sel:null};
+ show('s-quiz');renderQ();
+}
+function renderQ(){
+ const q=Q.qs[Q.i];
+ $('#q-num').textContent=`Pregunta ${Q.i+1} de ${Q.qs.length}`;
+ $('#q-bar').style.width=(Q.i/Q.qs.length*100)+'%';
+ $('#q-tag').textContent=q.t==='n'?'Substantius':'Adjectius';$('#q-tag').className='pill tag '+q.t;
+ $('#q-text').textContent=q.q;Q.sel=null;$('#q-ok').disabled=true;
+ $('#q-opts').innerHTML=q.opts.map((o,i)=>`<button class="opt" data-i="${i}" aria-pressed="false">${esc(o.t)}</button>`).join('');
+}
+$('#q-opts').addEventListener('click',e=>{
+ const b=e.target.closest('.opt');if(!b)return;
+ Q.sel=+b.dataset.i;$$('#q-opts .opt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#q-ok').disabled=false;
+});
+$('#q-ok').onclick=()=>{
+ if(Q.sel===null)return;
+ Q.ans.push(Q.sel);Q.i++;
+ if(Q.i<Q.qs.length)renderQ();else quizEnd();
+};
+function quizEnd(){
+ const res=Q.qs.map((q,i)=>({q,a:q.opts[Q.ans[i]],c:q.opts.find(o=>o.ok)}));
+ const ok=res.filter(r=>r.a.ok).length,pass=ok>=PASS;
+ if(pass)S.passed=true;snap();
+ $('#qr-title').textContent=pass?'Prova superada!':'Encara no...';
+ $('#qr-text').textContent=pass?`Has encertat ${ok} de 6. Ja pots entrar al joc.`:`Has encertat ${ok} de 6 i en necessites ${PASS}. Torna a llegir la teoria amb calma: la pròxima vegada les preguntes seran diferents.`;
+ $('#qr-list').innerHTML=res.map((r,i)=>`<div class="${r.a.ok?'y':'x'}"><p><b>${i+1}. ${esc(r.q.q)}</b></p><p class="ans">${r.a.ok?'✓ Correcte':'✗ Incorrecte'}: ${esc(r.a.t)}</p>${r.a.ok?'':`<p>Resposta correcta: <b>${esc(r.c.t)}</b></p>`}<p>${esc(r.q.e)}</p></div>`).join('');
+ $('#qr-go').textContent=pass?'Entra al joc':'Torna a la teoria';
+ $('#qr-go').onclick=pass?newGame:()=>{$('#chk-read').checked=false;$('#b-accept').disabled=true;show('s-theory')};
+ show('s-qres');
+}
+
+/* ===================== JOC ===================== */
+const segs=$$('#segs b');
+function setBar(rem){const r=rem/1000;segs.forEach((b,k)=>{b.style.width=Math.max(0,Math.min(1,r-k))*100+'%'})}
+function fitWords(){$$('.card .w').forEach(w=>{let f=parseFloat(getComputedStyle(w).fontSize);while(w.scrollWidth>w.clientWidth&&f>12){f-=1;w.style.fontSize=f+'px'}})}
+
+let G=null,raf=0;
+function newGame(){
+ G={pi:-1,ph:[],log:[],pts:0,streak:0,best:0,active:false,cur:null,pools:{},bag:[],asks:[]};
+ $('#h-name').textContent=S.name;
+ show('s-game');phaseIntro(0);
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+}
+function draw(t,c){const k=t+c;if(!G.pools[k]||!G.pools[k].length)G.pools[k]=shuffle([...W[t][c]]);return G.pools[k].pop()}
+function tier(){if(!G.bag.length){const[h,r]=PH[G.pi].mix;G.bag=shuffle([...Array(h).fill('H'),...Array(r).fill('R')])}return G.bag.pop()}
+const totalMs=()=>G.ph.reduce((s,p)=>s+p.time+p.pen*1000,0);
+function hud(){
+ const p=PH[G.pi],P=G.ph[G.pi];
+ $('#h-phase').textContent=`Fase ${G.pi+1} de 3 · ${p.name}`;
+ $('#h-hits').textContent=`${P.hits} de ${p.goal}`;
+ $('#h-left').textContent=P.hits<p.goal?`en falten ${p.goal-P.hits}`:'';
+ $('#h-prog').style.width=(P.hits/p.goal*100)+'%';
+ $('#h-pts').textContent=num(G.pts);
+}
+function overlay(html,btn,fn){
+ $('#ovc').innerHTML=html;$('#ov').hidden=false;$('#cards').classList.add('hide');
+ $('#g-ask').textContent='';$('#g-fb').textContent='';setBar(LIM);
+ const b=$('#'+btn);b.onclick=()=>{$('#ov').hidden=true;$('#cards').classList.remove('hide');fn()};
+ setTimeout(()=>b.focus(),50);
+}
+function phaseIntro(i){
+ const prev=i>0?G.ph[i-1]:null;
+ G.pi=i;G.bag=[];G.ph[i]={hits:0,errs:0,time:0,pen:0,pts:0,bonus:0};hud();
+ const p=PH[i];
+ overlay(`${prev?`<p class="done">✓ Fase ${i} superada!</p><p class="mini">Errades: ${prev.errs} · Temps: ${fmt(prev.time+prev.pen*1000)} · Bonus de temps: +${num(prev.bonus)}</p>`:''}
+  <p class="phk">Fase ${i+1} de 3</p><h2>${p.name}</h2><p>${p.txt}</p>
+  <ul><li>Necessites <b>${p.goal} encerts</b> per superar la fase.</li><li>Cada error o temps esgotat: <b>+${p.pen} s</b>.</li><li><b>4 segons</b> per triar. Temps de referència: <b>${String(p.goal*REF).replace('.',',')} s</b>.</li></ul>
+  <button class="btn" id="b-go">${i?'Inicia la fase '+(i+1):'Inicia'}</button>`,'b-go',()=>{beep(660,.12);nextRound()});
+}
+function nextRound(){
+ if(document.hidden){pause();return}
+ let ask=Math.random()<.5?'n':'a';
+ const l=G.asks.slice(-3);if(l.length===3&&l.every(x=>x===ask))ask=ask==='n'?'a':'n';
+ G.asks.push(ask);
+ const tn=tier(),ta=tier();
+ const cards=shuffle([{w:draw(tn,'n'),c:'n',t:tn},{w:draw(ta,'a'),c:'a',t:ta}]);
+ cards.forEach((c,k)=>{const b=$('#c'+k);b.className='card';void b.offsetWidth;b.classList.add('in');b.disabled=false;b.querySelector('.w').textContent=c.w;b.querySelector('.w').style.fontSize='';b.querySelector('.cat').textContent='';b.setAttribute('aria-label',c.w)});
+ $('#g-ask').innerHTML=ask==='n'?'Tria el <span class="pill n">substantiu</span>':'Tria l\'<span class="pill a">adjectiu</span>';
+ $('#g-fb').textContent='';$('#g-fb').className='';
+ setBar(LIM);
+ fitWords();
+ G.cur={ask,cards,t0:performance.now()};G.active=true;
+}
+function answer(i){
+ if(!G||!G.active)return;
+ G.active=false;
+ const dt=i<0?LIM:Math.min(performance.now()-G.cur.t0,LIM);
+ const P=G.ph[G.pi],p=PH[G.pi],cards=G.cur.cards,ci=cards.findIndex(c=>c.c===G.cur.ask),ok=i===ci;
+ P.time+=dt;
+ let pts=0,lab='';
+ if(ok){const t=TIERS.find(t=>dt<t[0]);pts=t[1];lab=t[2];P.hits++;P.pts+=pts;G.pts+=pts;G.streak++;G.best=Math.max(G.best,G.streak)}
+ else{P.errs++;P.pen+=p.pen;G.streak=0}
+ G.log.push({ph:G.pi,ask:G.cur.ask,n:cards.find(c=>c.c==='n'),a:cards.find(c=>c.c==='a'),ok,to:i<0,pick:i<0?'':cards[i].w,dt,pts});
+ cards.forEach((c,k)=>{const b=$('#c'+k);b.disabled=true;b.classList.remove('in');b.classList.add(c.c==='n'?'is-n':'is-a');b.querySelector('.cat').innerHTML=c.c==='n'?'<span class="pill n">substantiu</span>':'<span class="pill a">adjectiu</span>';if(k===ci)b.classList.add('right');else if(k===i)b.classList.add('wrong');});
+ const fb=$('#g-fb');
+ if(ok){
+  fb.className='ok';fb.textContent=`✓ ${lab} +${pts} punts`+(G.streak>=5&&G.streak%5===0?` · Ratxa de ${G.streak}!`:'');
+  beep(dt<1000?990:880,.12,'triangle');
+ }else{
+  const w=cards[ci].w;fb.className='ko';
+  fb.textContent=(i<0?'✗ Temps esgotat! ':'✗ Ui! ')+`«${w}» és ${G.cur.ask==='n'?'el substantiu':'l\'adjectiu'}. +${p.pen} s`;
+  const pe=$('#h-pen');pe.textContent=`+${p.pen} s`;pe.classList.remove('go');void pe.offsetWidth;pe.classList.add('go');
+  beep(180,.3,'sawtooth',.06);
+ }
+ hud();
+ setTimeout(()=>{if(!G||G.ph[G.pi]!==P)return;if(P.hits>=p.goal)endPhase();else nextRound()},ok?700:1600);
+}
+function pause(){
+ overlay(`<p class="phk">Joc en pausa</p><h2>Has sortit de la pestanya</h2><p>La parella que hi havia a la taula no compta. Quan tornis, el rellotge continuarà.</p><button class="btn" id="b-resume">Continua</button>`,'b-resume',nextRound);
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&G&&G.active){G.active=false;G.ph[G.pi].time+=Math.min(performance.now()-G.cur.t0,LIM);pause()}
+});
+function endPhase(){
+ const P=G.ph[G.pi],p=PH[G.pi];
+ const sec=(P.time+P.pen*1000)/1000;
+ P.bonus=Math.max(0,Math.round((p.goal*REF-sec)*BONUS));
+ G.pts+=P.bonus;beep(523,.12);setTimeout(()=>beep(784,.2),130);
+ if(G.pi<2)phaseIntro(G.pi+1);else finish();
+}
+function loop(){
+ raf=requestAnimationFrame(loop);
+ if(!G||G.pi<0)return;
+ let live=0;
+ if(G.active){
+  live=performance.now()-G.cur.t0;
+  if(live>=LIM){answer(-1);live=0}
+  else setBar(LIM-live);
+ }
+ $('#h-time').textContent=fmtS(totalMs()+live);
+}
+document.addEventListener('keydown',e=>{
+ if(!G||!G.active||e.repeat||$('#s-game').hidden)return;
+ if(e.key==='ArrowLeft'||e.key==='1'){e.preventDefault();answer(0)}
+ else if(e.key==='ArrowRight'||e.key==='2'){e.preventDefault();answer(1)}
+});
+$('#c0').addEventListener('click',()=>answer(0));
+$('#c1').addEventListener('click',()=>answer(1));
+$('#b-snd').onclick=e=>{snd=!snd;e.currentTarget.textContent='So: '+(snd?'sí':'no');e.currentTarget.setAttribute('aria-pressed',String(snd))};
+
+/* ===================== RESUM FINAL ===================== */
+function finish(){
+ cancelAnimationFrame(raf);
+ const ph=G.ph,hits=ph.reduce((s,p)=>s+p.hits,0),errs=ph.reduce((s,p)=>s+p.errs,0),pen=ph.reduce((s,p)=>s+p.pen,0),play=ph.reduce((s,p)=>s+p.time,0),tot=play+pen*1000,bonus=ph.reduce((s,p)=>s+p.bonus,0);
+ const prevBest=+store.get(bestKey())||0;if(G.pts>prevBest)store.set(bestKey(),String(G.pts));
+ $('#r-title').textContent=`Repte completat, ${S.name}!`;
+ $('#r-sub').textContent=(G.pts>prevBest&&prevBest?'Nou rècord! ':'')+`Punts per paraules: ${num(G.pts-bonus)} · Bonus de temps: ${num(bonus)} · Millor ratxa: ${G.best} encerts seguits`;
+ $('#r-stats').innerHTML=[['Punts',num(G.pts),'main'],['Encerts',hits],['Errades',errs],['Temps total',fmt(tot)],['Temps sumat','+'+pen+' s']].map(([l,v,c])=>`<div class="${c||''}"><span>${l}</span><b>${v}</b></div>`).join('');
+ $('#r-table tbody').innerHTML=ph.map((p,i)=>`<tr><td>${i+1} · ${PH[i].name}</td><td>${p.hits}</td><td>${p.errs}</td><td>${fmt(p.time)}</td><td>+${p.pen} s</td><td>${fmt(p.time+p.pen*1000)}</td><td>${num(p.pts)}</td><td>+${num(p.bonus)}</td></tr>`).join('')+`<tr><td><b>Total</b></td><td><b>${hits}</b></td><td><b>${errs}</b></td><td><b>${fmt(play)}</b></td><td><b>+${pen} s</b></td><td><b>${fmt(tot)}</b></td><td><b>${num(G.pts-bonus)}</b></td><td><b>+${num(bonus)}</b></td></tr>`;
+ // paraules úniques
+ const M={n:new Map(),a:new Map()};
+ G.log.forEach(r=>[r.n,r.a].forEach(c=>{const m=M[c.c],o=m.get(c.w)||{t:c.t,x:false};if(!r.ok)o.x=true;m.set(c.w,o)}));
+ const chips=(c,t)=>{const l=[...M[c]].filter(([,o])=>o.t===t).sort((a,b)=>a[0].localeCompare(b[0],'ca'));return l.length?`<div class="chips">${l.map(([w,o])=>`<span class="${o.x?'x':''}">${esc(w)}</span>`).join('')}</div>`:'<p class="legend">Cap</p>'};
+ $('#r-words').innerHTML=[['n','Substantius'],['a','Adjectius']].map(([c,l])=>`<div class="box"><h3><span class="pill ${c}">${l}</span> ${M[c].size}</h3><h4>D'ús habitual</h4>${chips(c,'H')}<h4>Menys habituals</h4>${chips(c,'R')}</div>`).join('');
+ $('#r-rounds').innerHTML=ph.map((p,i)=>{const rs=G.log.filter(r=>r.ph===i);return `<details><summary>Fase ${i+1} · ${PH[i].name}: ${rs.length} jugades</summary><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Calia triar</th><th>Substantiu</th><th>Adjectiu</th><th>Resultat</th><th>Temps</th><th>Punts</th></tr></thead><tbody>${rs.map((r,k)=>`<tr><td>${k+1}</td><td>${r.ask==='n'?'substantiu':'adjectiu'}</td><td>${esc(r.n.w)}</td><td>${esc(r.a.w)}</td><td class="${r.ok?'okc':'koc'}">${r.ok?'✓ Encert':r.to?'✗ Temps esgotat':'✗ Error'}</td><td>${(r.dt/1000).toFixed(1).replace('.',',')} s</td><td>${r.ok?r.pts:'+'+PH[i].pen+' s'}</td></tr>`).join('')}</tbody></table></div></details>`}).join('');
+ // text per copiar
+ const d=new Date(),dt=`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;
+ const errW=G.log.filter(r=>!r.ok).map(r=>`${r.ask==='n'?r.n.w+' (subst.)':r.a.w+' (adj.)'}`);
+ G.txt=[`Paraules cara a cara · Nivell 1: substantius i adjectius`,`Jugador: ${S.name} · ${dt}`,`Punts: ${G.pts} (paraules ${G.pts-bonus} + bonus ${bonus})`,`Encerts: ${hits} · Errades: ${errs}`,`Temps total: ${fmt(tot)} · Temps sumat: +${pen} s`,...ph.map((p,i)=>`Fase ${i+1}: ${p.hits} encerts, ${p.errs} errades, ${fmt(p.time+p.pen*1000)}, ${p.pts} punts + ${p.bonus} bonus`),`Paraules fallades: ${errW.length?errW.join(', '):'cap'}`].join('\n');
+ $('#copybox').hidden=true;$('#r-copymsg').textContent='';
+ G.active=false;
+ show('s-res');
+}
+$('#r-again').onclick=newGame;
+$('#r-chap').onclick=chapters;
+$('#r-copy').onclick=async()=>{
+ const t=G&&G.txt||'';
+ try{await navigator.clipboard.writeText(t);$('#r-copymsg').textContent='Resum copiat. Ja el pots enganxar on et digui el professor.'}
+ catch(e){const b=$('#copybox');b.value=t;b.hidden=false;b.focus();b.select();$('#r-copymsg').textContent='No s\'ha pogut copiar automàticament: selecciona el text i copia\'l.'}
+};
+addEventListener('claude:export',e=>{if(G&&G.log.length)e.detail.setRows('#r-rounds',G.log.map((r,k)=>({'Fase':r.ph+1,'Calia triar':r.ask==='n'?'substantiu':'adjectiu','Substantiu':r.n.w,'Adjectiu':r.a.w,'Resultat':r.ok?'Encert':r.to?'Temps esgotat':'Error','Temps (s)':(r.dt/1000).toFixed(2),'Punts':r.pts})))});
+
+/* ===================== LLETRA MÉS GRAN ===================== */
+function setZoom(on){document.documentElement.classList.toggle('zoom',on);$$('.zb').forEach(b=>{b.textContent=on?'Lletra normal':'Lletra més gran';b.setAttribute('aria-pressed',String(on))});store.set('pcc-zoom',on?'1':'0');if(G&&G.active)fitWords()}
+$$('.zb').forEach(b=>b.addEventListener('click',()=>setZoom(!document.documentElement.classList.contains('zoom'))));
+setZoom(store.get('pcc-zoom')==='1');
+/* ===================== INICI ===================== */
+function start(d){
+ const n=(d&&d.name)||store.get('duel-name')||'';
+ $('#in-name').value=n;
+ if(d&&d.name){S.name=d.name;S.passed=!!d.passed;chapters()}else show('s-login');
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

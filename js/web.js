@@ -575,7 +575,16 @@
   function unitatDeJoc(j) {
     const curs = trobaCurs(j.curs);
     const u = curs && j.unitat ? curs.unitats.find(x => x.fitxer === j.unitat) : null;
-    return { curs, u };
+    // UP relacionades (camp opcional «relacionades» de js/jocs.js)
+    const rel = curs && Array.isArray(j.relacionades)
+      ? j.relacionades.map(f => curs.unitats.find(x => x.fitxer === f)).filter(Boolean)
+      : [];
+    return { curs, u, rel };
+  }
+  // Nom de la UP, amb enllaç si ja està publicada
+  function enllacUnitat(cursId, u) {
+    const nom = `${net(u.codi || "")}. ${net(u.titol)}`;
+    return u.publicada ? `<a href="${arrel}cursos/${net(cursId)}/${net(u.fitxer)}">${nom}</a>` : nom;
   }
 
   function llistaJocs() {
@@ -589,12 +598,9 @@
         <h2 id="jocs-${net(c.id)}">${net(c.nom)}</h2>
         <div class="jocs">
           ${jocs.filter(j => j.curs === c.id).map(j => {
-            const { u } = unitatDeJoc(j);
-            const relacio = u
-              ? (u.publicada
-                  ? `<a href="${arrel}cursos/${net(c.id)}/${net(u.fitxer)}">${net(u.codi || "")}. ${net(u.titol)}</a>`
-                  : `${net(u.codi || "")}. ${net(u.titol)}`)
-              : "";
+            const { u, rel } = unitatDeJoc(j);
+            const relacio = u ? enllacUnitat(c.id, u) : "";
+            const tambe = rel.map(r => enllacUnitat(c.id, r)).join(" · ");
             return `
             <article class="joc-fitxa" aria-labelledby="joc-${net(j.carpeta)}">
               <a class="joc-fitxa__imatge" href="${net(j.carpeta)}/index.html" tabindex="-1" aria-hidden="true">
@@ -606,6 +612,7 @@
                 <p>${net(j.descripcio)}</p>
                 ${j.detall ? `<p class="joc-fitxa__detall">${net(j.detall)}</p>` : ""}
                 ${relacio ? `<p class="joc-fitxa__detall">Forma part del temari de ${net(c.nom)} · ${relacio}</p>` : ""}
+                ${tambe ? `<p class="joc-fitxa__detall">També serveix per repassar: ${tambe}</p>` : ""}
                 <p><a class="boto" href="${net(j.carpeta)}/index.html">▶ Juga a «${net(j.titol)}»</a></p>
               </div>
             </article>`;
@@ -619,22 +626,30 @@
     }
   }
 
-  // A cada unitat de programació, avisa si hi ha un joc relacionat
+  // A cada unitat de programació, avisa si hi ha un joc relacionat:
+  //   · «Joc d'aquesta unitat» si el camp «unitat» de js/jocs.js és aquesta UP;
+  //   · «Per si vols practicar més» (avís més discret) si la UP és a «relacionades».
   function jocDeLaUnitat() {
     if (!cursActual || !unitatActual) return;
     const pinta = () => {
-      const jocs = (window.JOCS || []).filter(j => j.curs === cursActual && j.unitat === unitatActual);
+      const delCurs = (window.JOCS || []).filter(j => j.curs === cursActual);
+      const propis = delCurs.filter(j => j.unitat === unitatActual);
+      const relacionats = delCurs.filter(j => j.unitat !== unitatActual
+        && Array.isArray(j.relacionades) && j.relacionades.includes(unitatActual));
       const cap = document.querySelector(".capcalera-pagina");
-      if (!jocs.length || !cap) return;
-      cap.insertAdjacentHTML("afterend", jocs.map(j => `
-        <aside class="joc-avis" aria-label="Joc d'aquesta unitat">
+      if ((!propis.length && !relacionats.length) || !cap) return;
+      const avis = (j, etiqueta, classe) => `
+        <aside class="joc-avis${classe}" aria-label="${etiqueta}">
           <img src="${arrel}jocs/${net(j.carpeta)}/portada.jpg" alt="" width="160" height="90" loading="lazy">
           <div>
-            <p class="joc-avis__etiqueta">Joc d'aquesta unitat · ${net(j.part || "")}</p>
+            <p class="joc-avis__etiqueta">${etiqueta} · ${net(j.part || "")}</p>
             <p class="joc-avis__titol">${net(j.titol)}</p>
           </div>
           <a class="boto" href="${arrel}jocs/${net(j.carpeta)}/index.html">▶ Juga</a>
-        </aside>`).join(""));
+        </aside>`;
+      cap.insertAdjacentHTML("afterend",
+        propis.map(j => avis(j, "Joc d'aquesta unitat", "")).join("") +
+        relacionats.map(j => avis(j, "Per si vols practicar més", " joc-avis--relacionat")).join(""));
     };
     if (window.JOCS) { pinta(); return; }
     const sc = document.createElement("script");

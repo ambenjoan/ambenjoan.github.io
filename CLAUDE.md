@@ -156,6 +156,7 @@ L'alumne els tria amb els botons rodons de la capçalera, i `js/tema.js` el reco
 - **Inter** (400, 400 cursiva, 600, 700 i 800): ja hi és, en `.woff`.
 - **Sora** (variable, `sora-latin.woff2` i `sora-latin-ext.woff2`): la baixa `eines/baixa-lletres.sh`, des del CDN de Fontsource (`cdn.jsdelivr.net`). Només es baixa una vegada: a partir d'aleshores es desa i es publica dins el repositori, i els alumnes no es connecten a cap servidor extern. `publica.sh` la baixa sola si falta. Si no s'ha pogut baixar, els títols surten en Inter, i no es trenca res.
 - **No afegeixis lletres noves ni enllaços a Google Fonts.**
+- *Excepció autoritzada per en Joan (17/12/2026):* el joc *Paraules cara a cara* fa servir **Atkinson Hyperlegible Next** (OFL, pensada per a alumnes amb dislèxia), allotjada dins `jocs/paraules-cara-a-cara/lletres/`. Només la fa servir aquest joc.
 
 ### 6.5 Elements que no s'han de tornar a posar
 - La pluja de caràcters a la portada (eliminada).
@@ -256,20 +257,22 @@ LLEGEIX-ME.md                       guia completa per a en Joan (en català)
 - **Què no fa el convertidor:** no corregeix l'ortografia ni detecta drets d'autor. Les anàlisis alineades amb tabuladors no queden bé al web. Revisa sempre els avisos (⚠) que treu.
 - **Tot és públic:** el que hi ha a `continguts/` també es publica.
 
-### 8.6 Jocs (aventures gràfiques fetes amb Claude)
-- **Què són:** formen part del **temari de 4t d'ESO**, però són oberts a tothom des del menú «Jocs». En vindran més entregues.
+### 8.6 Jocs
+- **Què són:** aventures gràfiques de literatura fetes amb Claude (**4t d'ESO**) i jocs de gramàtica dissenyats per en Joan (**1r d'ESO**). Són oberts a tothom des del menú «Jocs». En vindran més.
 - **Quins n'hi ha:**
   - *El Cau Ferrat perdut* (Part I · Modernisme) → `4-eso/up2.html`;
   - *El Glosari perdut* (Part II · Noucentisme) → `4-eso/up3.html`. El seu avís sortirà sol quan es publiqui la UP3.
-- **Cada joc és autònom:** `index.html`, `continguts.js`, `escenes.js`, `joc.js`, `mapa.js`, `pintura.js` i `portada.jpg`. **No es toca la lògica ni els textos dels jocs** sense que ho demani en Joan.
+  - *Paraules cara a cara* (Nivell 1 · Substantius i adjectius) → `1-eso/up2.html`, i relacionat amb `1-eso/up1.html` (camp `relacionades`). És un sol `index.html` amb la lletra a `lletres/`. També surt a la llista de materials de l'adjectiu de la UP2.
+- **Cada joc és autònom:** com a mínim `index.html` i `portada.jpg` (960 × 540). Les aventures, a més, tenen `continguts.js`, `escenes.js`, `joc.js`, `mapa.js` i `pintura.js`. **No es toca la lògica ni els textos dels jocs** sense que ho demani en Joan.
 - **Adaptacions que ja s'han fet (i que s'han de repetir als jocs nous):**
   - treure els enllaços a Google Fonts i fer servir lletres del sistema;
   - afegir `theme-color` i la icona del web;
   - afegir el botó **←** que torna a `../index.html`.
-- **Partides desades:** cada joc té una clau de `localStorage` **diferent** (`caufer_aventura_v2`, `caufer_part2_v1`). Un joc nou n'ha de tenir una de nova i única, perquè una partida no esborri l'altra.
+- **Partides desades:** cada joc té una clau de `localStorage` **diferent** (`caufer_aventura_v2`, `caufer_part2_v1`; *Paraules cara a cara*: `duel-name`, `duel-c1-best-<nom>` i `pcc-zoom`). Un joc nou n'ha de tenir una de nova i única, perquè una partida no esborri l'altra.
 - **Per afegir-ne un:**
   1. copia la carpeta a `jocs/<nom>/` (**sense `documentacio/`**);
-  2. afegeix un bloc a `js/jocs.js`, que ha de ser JSON vàlid.
+  2. afegeix un bloc a `js/jocs.js`, que ha de ser JSON vàlid. El camp opcional `relacionades` (llista d'UP del mateix curs) hi afegeix un avís discret «Per si vols practicar més»;
+  3. si el joc desa alguna dada nova al navegador, actualitza `privacitat.html`.
 
 ### 8.7 Fitxes imprimibles
 - **On surten:** a cada tema amb exercicis hi ha el botó «Imprimeix els exercicis», i a dalt de la UP, «Imprimeix tots els exercicis de la unitat».
@@ -323,3 +326,4 @@ LLEGEIX-ME.md                       guia completa per a en Joan (en català)
 - **1r d'ESO:** UP1 amb temes pendents; UP3 a UP6 sense publicar.
 - **Lletres:** cal comprovar que Sora s'ha baixat i publicat bé (que existeixin `estils/lletres/sora-latin.woff2` i `sora-latin-ext.woff2`).
 - **Millora pendent:** fer que l'any del curs de les pàgines de curs surti de `configuracio.js`.
+- **Paraules cara a cara:** la llista de nivells futurs no inclou «Pronoms» (UP4 de 1r). Està per decidir si s'hi afegeix. En Joan ha decidit mantenir al banc d'adjectius *xop*, *magre*, *estret*, *lliure* i *estrany*, tot i que també tenen ús de substantiu.

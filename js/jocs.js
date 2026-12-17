@@ -15,7 +15,11 @@
      titol       títol del joc
      part        etiqueta curta (p. ex. «Part I · Modernisme»)
      curs        carpeta del curs (1-eso, 4-eso…)
-     unitat      fitxer de la UP relacionada (o "" si no n'hi ha)
+     unitat      fitxer de la UP on el joc surt com a «Joc d'aquesta unitat»
+                 (o "" si no n'hi ha)
+     relacionades  OPCIONAL. Altres UP del mateix curs on el joc surt
+                 com a enllaç secundari («Per si vols practicar més»).
+                 Exemple: ["up1.html"]. Si no cal, no posis el camp.
      descripcio  una o dues frases
      detall      informació pràctica (nivells, durada…)
 
@@ -41,5 +45,15 @@ window.JOCS = [
     "unitat": "up3.html",
     "descripcio": "Barcelona, 1914. Xènius (Eugeni d'Ors) ha perdut les cinc glosses que havien de fixar les paraules clau del Noucentisme. El mateix investigador de la Part I les ha de recuperar.",
     "detall": "Sis escenes, vuit escriptors per identificar i proves de literatura. Tria el nivell 2 (3r-4t d'ESO). Es pot jugar sense haver fet la Part I."
+  },
+  {
+    "carpeta": "paraules-cara-a-cara",
+    "titol": "Paraules cara a cara",
+    "part": "Nivell 1 · Substantius i adjectius",
+    "curs": "1-eso",
+    "unitat": "up2.html",
+    "relacionades": ["up1.html"],
+    "descripcio": "Dues paraules s'enfronten cara a cara i tens molt poc temps per decidir quina és el substantiu i quina l'adjectiu. Llegeix la teoria, supera la prova d'accés i guanya la partida contra el rellotge.",
+    "detall": "Teoria, prova d'accés de 6 preguntes i 3 fases de cartes. Repassa el substantiu (UP1) i l'adjectiu (UP2). Al final pots copiar el resum de la partida."
   }
 ];

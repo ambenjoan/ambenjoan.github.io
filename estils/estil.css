@@ -724,6 +724,7 @@ cite { font-style: italic; }
   margin: 1rem 0 0.5rem; padding: 0.75rem; max-width: 52rem;
   border: 2px solid var(--accent); border-radius: var(--radi); background: var(--fons-2);
 }
+.joc-avis--relacionat { border-style: dashed; }   /* joc d'una altra UP que també serveix per repassar aquesta */
 .joc-avis img { width: 8rem; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radi-petit); }
 .joc-avis > div { flex: 1 1 12rem; }
 .joc-avis__etiqueta { margin: 0; font-size: 0.82rem; font-weight: 600; color: var(--accent); }
