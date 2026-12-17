@@ -3,3 +3,7 @@
 *~
 *.swp
 __pycache__/
+
+# Solucionaris dels jocs: no es publiquen mai
+documentacio/
+*solucionari*
